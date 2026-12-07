@@ -10,7 +10,7 @@ public class FirstPersonController : MonoBehaviour
     [SerializeField] private float lookSensitivity = 10f;
 
     [SerializeField, Range(1, 90)] private float xRotationLowerLimit = -45f;
-    [SerializeField, Range(270, 359)] private float xRotationUpperLimit = 60f;
+    [SerializeField, Range(270, 359)] private float xRotationUpperLimit = 320f;
     
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 8f;
