@@ -1,17 +1,19 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Character : MonoBehaviour
+public class FirstPersonController : MonoBehaviour
 {
     private Camera cam;
     private Rigidbody rb;
     
     [Header("Look")]
-    [SerializeField] private float lookSensitivity = 2f;
-    [SerializeField, Range(-90, 90)] private float xRotationLowerLimit = -45, xRotationUpperLimit = 60;
+    [SerializeField] private float lookSensitivity = 10f;
+
+    [SerializeField, Range(1, 90)] private float xRotationLowerLimit = -45f;
+    [SerializeField, Range(270, 359)] private float xRotationUpperLimit = 60f;
     
     [Header("Movement")]
-    [SerializeField] private float moveSpeed = 10f;
+    [SerializeField] private float moveSpeed = 8f;
     
     [Header("Input Actions")]
     [SerializeField] private InputActionReference moveAction;
@@ -42,24 +44,26 @@ public class Character : MonoBehaviour
     //TODO fix rotation clamping
     private void LookAround(Vector2 input)
     {
-        Vector3 rotationDelta = new Vector3(-input.y, input.x, 0) * (lookSensitivity * Time.deltaTime);
-        //cam.transform.eulerAngles += rotationDelta;
-        
-        float timeScaledRotationSpeed = lookSensitivity* Time.deltaTime;
+        float timeScaledRotationSpeed = lookSensitivity * Time.deltaTime;
 
         transform.Rotate(timeScaledRotationSpeed * new Vector3(0f, input.x, 0f), Space.Self);
         cam.transform.Rotate(timeScaledRotationSpeed * new Vector3(-input.y, 0f, 0f), Space.Self);
         
-        
-        // X rotation clamping
+        ClampCameraRotation();
+    }
+
+    //Camera x rotation clamping
+    private void ClampCameraRotation()
+    {
         Vector3 camEuler = cam.transform.eulerAngles;
-        //Debug.Log(camEuler);
+        Debug.Log(camEuler);
+        
         
         if (camEuler.x < 360 && camEuler.x >= 270) // Limit when looking up
-            cam.transform.eulerAngles = new Vector3(Mathf.Clamp(camEuler.x, xRotationUpperLimit, 359.99f), camEuler.y, camEuler.z);
+            cam.transform.eulerAngles = new Vector3(Mathf.Clamp(camEuler.x, xRotationUpperLimit, 359.99f), camEuler.y, 0);
         else // Limit when looking down
-            cam.transform.eulerAngles = new Vector3(Mathf.Clamp(camEuler.x, 0f, xRotationLowerLimit), camEuler.y, camEuler.z);
-        //cam.transform.eulerAngles = new Vector3(Mathf.Clamp(cam.transform.eulerAngles.x, xRotationLowerLimit, xRotationUpperLimit), cam.transform.eulerAngles.y, cam.transform.eulerAngles.z);
+            cam.transform.eulerAngles = new Vector3(Mathf.Clamp(camEuler.x, 0f, xRotationLowerLimit), camEuler.y, 0);
+        
     }
     
     private void Move(Vector2 input)
