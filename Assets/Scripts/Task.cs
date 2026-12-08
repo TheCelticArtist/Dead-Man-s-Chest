@@ -1,8 +1,9 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-// Use this class to specify tasks. Each specific task has to extend this one and implements its methods
-public abstract class Task
+// Base class for all tasks. Each task is a component placed on a GameObject in the scene:
+// it extends this class and implements Begin().
+public abstract class Task : MonoBehaviour
 {
     public UnityEvent OnComplete { get; } = new UnityEvent();
 
