@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: e7db933be7f3a972f25b7dd1e15a1189
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  preprocessorOverride: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 297566
+  packageName: AQUIS - Water Toon Shader (Orto & Perspective)
+  packageVersion: 1.2.0
+  assetPath: Assets/AureDevGames/Water Stylized Shader Orto & Perspective Camera/Textures/Skybox/WaterSkyboxCubemap.shader
+  uploadId: 1067380
