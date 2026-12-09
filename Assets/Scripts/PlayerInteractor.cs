@@ -19,6 +19,10 @@ public class PlayerInteractor : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // No interactions while the game is paused
+        if (PauseMenu.IsPaused)
+            return;
+
         if (!interactAction.action.WasPressedThisFrame())
             return;
 

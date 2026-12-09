@@ -18,16 +18,18 @@ public class GameManager : MonoBehaviour
             task.OnComplete.AddListener(NextTask);
         }
 
-        taskIndex = 0;
+        // Start from the task saved in the slot (0 for a new game) and save right away
+        taskIndex = SaveSystem.TaskToLoad;
+        SaveSystem.Save(taskIndex, tasks.Length);
 
-        // Start the first task
-        if (tasks.Length > 0)
+        if (taskIndex < tasks.Length)
             tasks[taskIndex].Begin();
     }
 
     private void NextTask()
     {
         taskIndex++;
+        SaveSystem.Save(taskIndex, tasks.Length);
 
         if (taskIndex < tasks.Length)
             tasks[taskIndex].Begin();

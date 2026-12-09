@@ -1,0 +1,69 @@
+using UnityEngine;
+
+// Default values of the options, editable from the Inspector.
+// The asset must be in Assets/Resources and be called exactly "GameSettingsDefaults".
+// While you move the Retro Effect values here, the effect updates live in the Game view.
+[CreateAssetMenu(fileName = "GameSettingsDefaults", menuName = "Dead Man's Chest/Game Settings Defaults")]
+public class GameSettingsDefaults : ScriptableObject
+{
+    // The ranges below must match the min and max in GameSettings.cs
+
+    [Header("Audio")]
+    [Range(0f, 1f)] public float masterVolume = 1f;
+    [Range(0f, 1f)] public float musicVolume = 0.8f;
+    [Range(0f, 1f)] public float effectsVolume = 1f;
+
+    [Header("Controls")]
+    [Range(0.1f, 3f)] public float mouseSensitivity = 1f;
+
+    [Header("Screen")]
+    public bool fullScreen = true;
+    public bool vSync = true;
+    [Range(50f, 100f)] public float fieldOfView = 60f;
+
+    [Header("Retro Effect")]
+    public bool retroEnabled = true;
+    [Tooltip("Size of a big pixel in screen pixels (1 = no pixelation)")]
+    [Range(1f, 8f)] public float pixelSize = 3f;
+    [Tooltip("Shades per color channel (fewer = more PS1)")]
+    [Range(2f, 64f)] public float colorLevels = 32f;
+    [Range(0f, 1f)] public float dithering = 0.5f;
+    [Range(0f, 1f)] public float scanlines = 0.3f;
+    [Range(0f, 1f)] public float noise = 0.15f;
+    [Range(0f, 1f)] public float colorBleed = 0.3f;
+    [Range(0f, 1f)] public float wobble = 0.1f;
+
+    // Default value of a setting (toggles: 1 = on, 0 = off)
+    public float Get(Setting setting)
+    {
+        switch (setting)
+        {
+            case Setting.MasterVolume:     return masterVolume;
+            case Setting.MusicVolume:      return musicVolume;
+            case Setting.EffectsVolume:    return effectsVolume;
+            case Setting.MouseSensitivity: return mouseSensitivity;
+            case Setting.FullScreen:       return fullScreen ? 1f : 0f;
+            case Setting.VSync:            return vSync ? 1f : 0f;
+            case Setting.FieldOfView:      return fieldOfView;
+            case Setting.RetroEnabled:     return retroEnabled ? 1f : 0f;
+            case Setting.PixelSize:        return pixelSize;
+            case Setting.ColorLevels:      return colorLevels;
+            case Setting.Dithering:        return dithering;
+            case Setting.Scanlines:        return scanlines;
+            case Setting.Noise:            return noise;
+            case Setting.ColorBleed:       return colorBleed;
+            case Setting.Wobble:           return wobble;
+            default:                       return 0f;
+        }
+    }
+
+#if UNITY_EDITOR
+    // Called by Unity every time you change a value in the Inspector:
+    // sends the Retro Effect values to the shader so you see them right away
+    void OnValidate()
+    {
+        GameSettings.SendRetroToShader(Get);
+        UnityEditorInternal.InternalEditorUtility.RepaintAllViews();
+    }
+#endif
+}
