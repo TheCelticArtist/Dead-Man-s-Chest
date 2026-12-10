@@ -6347,7 +6347,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 798053633}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.39270952
+  m_Size: 0.4575192
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -8727,10 +8727,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cf94610afb408a4db2fc4d4f12a6229, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Character
+  horizontalAxis:
+    sensitivity: 3
+    gravity: 3
+    snap: 1
+    deadZone: 0.001
+  verticalAxis:
+    sensitivity: 3
+    gravity: 3
+    snap: 1
+    deadZone: 0.001
   lookSensitivity: 20
   maxLookUp: 85
   maxLookDown: 85
-  moveSpeed: 10
+  moveSpeed: 6
   moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   lookAction: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!136 &1812451556
