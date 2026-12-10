@@ -23,15 +23,23 @@ public class GameSettingsDefaults : ScriptableObject
 
     [Header("Retro Effect")]
     public bool retroEnabled = true;
-    [Tooltip("Size of a big pixel in screen pixels (1 = no pixelation)")]
-    [Range(1f, 8f)] public float pixelSize = 3f;
-    [Tooltip("Shades per color channel (fewer = more PS1)")]
+
+    [Header("Retro Effect - PSX")]
+    [Tooltip("Size of a big pixel in screen pixels (1 = no pixelation, 4-5 = about 240 lines at 1080p)")]
+    [Range(1f, 8f)] public float pixelSize = 4f;
+    [Tooltip("Shades per color channel (32 = PS1 colors)")]
     [Range(2f, 64f)] public float colorLevels = 32f;
-    [Range(0f, 1f)] public float dithering = 0.5f;
-    [Range(0f, 1f)] public float scanlines = 0.3f;
-    [Range(0f, 1f)] public float noise = 0.15f;
-    [Range(0f, 1f)] public float colorBleed = 0.3f;
-    [Range(0f, 1f)] public float wobble = 0.1f;
+    [Range(0f, 1f)] public float dithering = 1f;
+    [Tooltip("Vertices that snap to the pixel grid (Retro Lit materials)")]
+    [Range(0f, 1f)] public float vertexJitter = 1f;
+    [Tooltip("Textures that warp like on the PS1 (Retro Lit materials)")]
+    [Range(0f, 1f)] public float affineTextures = 1f;
+
+    [Header("Retro Effect - VHS")]
+    [Range(0f, 1f)] public float scanlines = 0.15f;
+    [Range(0f, 1f)] public float noise = 0.08f;
+    [Range(0f, 1f)] public float colorBleed = 0.15f;
+    [Range(0f, 1f)] public float wobble = 0.05f;
 
     // Default value of a setting (toggles: 1 = on, 0 = off)
     public float Get(Setting setting)
@@ -53,6 +61,8 @@ public class GameSettingsDefaults : ScriptableObject
             case Setting.Noise:            return noise;
             case Setting.ColorBleed:       return colorBleed;
             case Setting.Wobble:           return wobble;
+            case Setting.VertexJitter:     return vertexJitter;
+            case Setting.AffineTextures:   return affineTextures;
             default:                       return 0f;
         }
     }

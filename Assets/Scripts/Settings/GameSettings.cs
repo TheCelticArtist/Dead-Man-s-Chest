@@ -27,7 +27,12 @@ public enum Setting
     Scanlines,
     Noise,
     ColorBleed,
-    Wobble
+    Wobble,
+
+    // Retro effect on the 3D models (Retro Lit materials).
+    // New settings always go at the END of this list: the menu rows store their setting by position.
+    VertexJitter,
+    AffineTextures
 }
 
 // All the game settings, saved in PlayerPrefs. Toggles are stored as 0 (off) or 1 (on).
@@ -50,13 +55,15 @@ public static class GameSettings
             { Setting.FieldOfView,      (60f,   50f,  100f) },
 
             { Setting.RetroEnabled,     (1f,    0f,   1f) },
-            { Setting.PixelSize,        (3f,    1f,   8f) },
+            { Setting.PixelSize,        (4f,    1f,   8f) },
             { Setting.ColorLevels,      (32f,   2f,   64f) },
-            { Setting.Dithering,        (0.5f,  0f,   1f) },
-            { Setting.Scanlines,        (0.3f,  0f,   1f) },
-            { Setting.Noise,            (0.15f, 0f,   1f) },
-            { Setting.ColorBleed,       (0.3f,  0f,   1f) },
-            { Setting.Wobble,           (0.1f,  0f,   1f) },
+            { Setting.Dithering,        (1f,    0f,   1f) },
+            { Setting.Scanlines,        (0.15f, 0f,   1f) },
+            { Setting.Noise,            (0.08f, 0f,   1f) },
+            { Setting.ColorBleed,       (0.15f, 0f,   1f) },
+            { Setting.Wobble,           (0.05f, 0f,   1f) },
+            { Setting.VertexJitter,     (1f,    0f,   1f) },
+            { Setting.AffineTextures,   (1f,    0f,   1f) },
         };
 
     private const string BindingsKey = "settings_bindings";
@@ -147,7 +154,8 @@ public static class GameSettings
         PlayerPrefs.Save();
     }
 
-    // Sends the retro effect values to the shader. getValue gives the value of each setting.
+    // Sends the retro effect values to the shaders (Retro Effect filter and Retro Lit materials).
+    // getValue gives the value of each setting.
     public static void SendRetroToShader(Func<Setting, float> getValue)
     {
         Shader.SetGlobalFloat("_RetroEnabled", getValue(Setting.RetroEnabled) > 0.5f ? 1f : 0f);
@@ -158,6 +166,8 @@ public static class GameSettings
         Shader.SetGlobalFloat("_RetroNoise", getValue(Setting.Noise));
         Shader.SetGlobalFloat("_RetroColorBleed", getValue(Setting.ColorBleed));
         Shader.SetGlobalFloat("_RetroWobble", getValue(Setting.Wobble));
+        Shader.SetGlobalFloat("_RetroVertexSnap", getValue(Setting.VertexJitter));
+        Shader.SetGlobalFloat("_RetroAffine", getValue(Setting.AffineTextures));
     }
 
     // Loads the keys changed by the player (called by SettingsApplier)

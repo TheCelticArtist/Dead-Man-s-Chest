@@ -1,0 +1,713 @@
+{
+ "schema_version": 1,
+ "pack": "Pirate Shipwrecks & Coastal Debris",
+ "generated_from": "Pirate_Island_Nature_Pack/Blender/Pirate_Island_Nature.blend, Shipwrecks collections (Blender 5.2)",
+ "compatible_with": "Pirate_Island_Environment/Metadata/assets.json (same schema; load both manifests into one placement pool)",
+ "conventions": {
+  "units": "meters",
+  "up_axis": "+Y",
+  "model_front": "+Z (Vector3.MODEL_FRONT)",
+  "origin": "bottom-center placement point at ground level (hull modules: bay origin on the keel line; hanging ladder: top anchor)",
+  "sea_level_m": 0.0,
+  "slope": "degrees between terrain normal and +Y",
+  "align_to_normal": "0 = stay upright, 1 = fully align to terrain normal",
+  "kind": "modular_component | assembly | scatter | scatter_large",
+  "underground_depth_m": "how far geometry sits below the origin (buried hulls, stuck anchors)"
+ },
+ "biomes": {
+  "tropical": {
+   "status": "active",
+   "material_suffix": ""
+  }
+ },
+ "zones": {
+  "shallows": {
+   "elevation_m": [
+    -3.0,
+    0.0
+   ],
+   "desc": "Submerged sand/rock just off the beach"
+  },
+  "shoreline": {
+   "elevation_m": [
+    -0.5,
+    0.8
+   ],
+   "desc": "Surf line and wet sand"
+  },
+  "beach": {
+   "elevation_m": [
+    0.0,
+    2.5
+   ],
+   "desc": "Dry sand ring around the island"
+  },
+  "coastal_grassland": {
+   "elevation_m": [
+    1.5,
+    8.0
+   ],
+   "desc": "Grassy band behind the beach"
+  },
+  "cliff_face": {
+   "elevation_m": [
+    -1.0,
+    80.0
+   ],
+   "desc": "Steep slopes / exposed coastline"
+  }
+ },
+ "materials": {
+  "M_Shipwreck_Atlas": {
+   "albedo": "Textures/Atlases/T_Shipwreck_Atlas.png",
+   "roughness": 0.85,
+   "metallic": 0.0,
+   "cull_mode": "back",
+   "transparency": "disabled",
+   "color_space": "sRGB"
+  },
+  "M_Shipwreck_Cloth": {
+   "albedo": "Textures/Atlases/T_Shipwreck_Atlas.png",
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "cull_mode": "disabled",
+   "transparency": "disabled",
+   "color_space": "sRGB",
+   "note": "sails, nets, sailcloth: single-surface, render double-sided"
+  },
+  "M_ShipwreckProps_Atlas": {
+   "albedo": "Textures/Atlases/T_ShipwreckProps_Atlas.png",
+   "roughness": 0.75,
+   "metallic": 0.0,
+   "cull_mode": "back",
+   "transparency": "disabled",
+   "color_space": "sRGB"
+  }
+ },
+ "assets": [
+  {
+   "name": "Wreck_Hull_Fragment_Beach_01",
+   "category": "Shipwrecks/Modular",
+   "subcategory": "hull_fragment",
+   "kind": "modular_component",
+   "model": "Models/Shipwrecks/Modular/Wreck_Hull_Fragment_Beach_01.glb",
+   "material": "M_Shipwreck_Atlas",
+   "biomes": {
+    "tropical": 1.0
+   },
+   "zones": [
+    "beach",
+    "shoreline",
+    "shallows"
+   ],
+   "dimensions_m": {
+    "width_x": 3.93,
+    "height_y": 2.72,
+    "depth_z": 4.24
+   },
+   "footprint_radius_m": 2.72,
+   "reach_radius_m": 2.72,
+   "spawn_weight": 0.5,
+   "min_spacing_m": 5.0,
+   "slope_deg": {
+    "min": 0,
+    "max": 15
+   },
+   "elevation_m": {
+    "min": -1.5,
+    "max": 2.0
+   },
+   "collision": {
+    "required": true,
+    "shape": "convex"
+   },
+   "multimesh": false,
+   "modular": true,
+   "assembly": false,
+   "landmark": false,
+   "scatter": false,
+   "random_scale": {
+    "min": 0.9,
+    "max": 1.1
+   },
+   "random_yaw": true,
+   "align_to_normal": 0.8,
+   "underground_depth_m": 0.05,
+   "triangles": 722,
+   "visibility_range_end_m": 400,
+   "cast_shadow": true
+  },
+  {
+   "name": "Wreck_Mast_Fallen_01",
+   "category": "Shipwrecks/Modular",
+   "subcategory": "mast_module",
+   "kind": "modular_component",
+   "model": "Models/Shipwrecks/Modular/Wreck_Mast_Fallen_01.glb",
+   "material": "M_Shipwreck_Atlas",
+   "biomes": {
+    "tropical": 1.0
+   },
+   "zones": [
+    "beach",
+    "shoreline",
+    "shallows"
+   ],
+   "dimensions_m": {
+    "width_x": 9.66,
+    "height_y": 2.19,
+    "depth_z": 2.07
+   },
+   "footprint_radius_m": 4.83,
+   "reach_radius_m": 4.83,
+   "spawn_weight": 0.5,
+   "min_spacing_m": 5.8,
+   "slope_deg": {
+    "min": 0,
+    "max": 15
+   },
+   "elevation_m": {
+    "min": -1.5,
+    "max": 2.5
+   },
+   "collision": {
+    "required": true,
+    "shape": "convex"
+   },
+   "multimesh": false,
+   "modular": true,
+   "assembly": false,
+   "landmark": false,
+   "scatter": false,
+   "random_scale": {
+    "min": 0.9,
+    "max": 1.1
+   },
+   "random_yaw": true,
+   "align_to_normal": 0.8,
+   "underground_depth_m": 0.06,
+   "triangles": 500,
+   "visibility_range_end_m": 400,
+   "cast_shadow": true
+  },
+  {
+   "name": "Boat_Rowboat_Damaged_01",
+   "category": "Small_Boats",
+   "subcategory": "small_boat",
+   "kind": "scatter_large",
+   "model": "Models/Small_Boats/Boat_Rowboat_Damaged_01.glb",
+   "material": "M_Shipwreck_Atlas",
+   "biomes": {
+    "tropical": 1.0
+   },
+   "zones": [
+    "beach",
+    "shoreline"
+   ],
+   "dimensions_m": {
+    "width_x": 1.49,
+    "height_y": 0.98,
+    "depth_z": 3.9
+   },
+   "footprint_radius_m": 1.94,
+   "reach_radius_m": 1.99,
+   "spawn_weight": 0.5,
+   "min_spacing_m": 4.0,
+   "slope_deg": {
+    "min": 0,
+    "max": 12
+   },
+   "elevation_m": {
+    "min": -0.5,
+    "max": 2.0
+   },
+   "collision": {
+    "required": true,
+    "shape": "convex"
+   },
+   "multimesh": false,
+   "modular": false,
+   "assembly": false,
+   "landmark": false,
+   "scatter": true,
+   "random_scale": {
+    "min": 0.95,
+    "max": 1.05
+   },
+   "random_yaw": true,
+   "align_to_normal": 0.8,
+   "underground_depth_m": 0.02,
+   "triangles": 3810,
+   "visibility_range_end_m": 300,
+   "cast_shadow": true,
+   "state": "damaged"
+  },
+  {
+   "name": "Debris_Barrel_Intact_01",
+   "category": "Coastal_Debris",
+   "subcategory": "cargo_prop",
+   "kind": "scatter",
+   "model": "Models/Coastal_Debris/Debris_Barrel_Intact_01.glb",
+   "material": "M_Shipwreck_Atlas",
+   "biomes": {
+    "tropical": 1.0
+   },
+   "zones": [
+    "beach",
+    "shoreline",
+    "coastal_grassland"
+   ],
+   "dimensions_m": {
+    "width_x": 0.67,
+    "height_y": 0.82,
+    "depth_z": 0.67
+   },
+   "footprint_radius_m": 0.34,
+   "reach_radius_m": 0.34,
+   "spawn_weight": 1.0,
+   "min_spacing_m": 1.5,
+   "slope_deg": {
+    "min": 0,
+    "max": 20
+   },
+   "elevation_m": {
+    "min": -0.3,
+    "max": 3.0
+   },
+   "collision": {
+    "required": true,
+    "shape": "cylinder"
+   },
+   "multimesh": true,
+   "modular": false,
+   "assembly": false,
+   "landmark": false,
+   "scatter": true,
+   "random_scale": {
+    "min": 0.85,
+    "max": 1.15
+   },
+   "random_yaw": true,
+   "align_to_normal": 0.6,
+   "underground_depth_m": -0.0,
+   "triangles": 1184,
+   "visibility_range_end_m": 150,
+   "cast_shadow": true,
+   "state": "intact"
+  },
+  {
+   "name": "Debris_Bottles_Cluster_01",
+   "category": "Coastal_Debris",
+   "subcategory": "scatter_small",
+   "kind": "scatter",
+   "model": "Models/Coastal_Debris/Debris_Bottles_Cluster_01.glb",
+   "material": "M_Shipwreck_Atlas",
+   "biomes": {
+    "tropical": 1.0
+   },
+   "zones": [
+    "beach",
+    "shoreline"
+   ],
+   "dimensions_m": {
+    "width_x": 0.26,
+    "height_y": 0.29,
+    "depth_z": 0.38
+   },
+   "footprint_radius_m": 0.29,
+   "reach_radius_m": 0.29,
+   "spawn_weight": 1.2,
+   "min_spacing_m": 1.2,
+   "slope_deg": {
+    "min": 0,
+    "max": 25
+   },
+   "elevation_m": {
+    "min": -0.5,
+    "max": 2.5
+   },
+   "collision": {
+    "required": false,
+    "shape": "none"
+   },
+   "multimesh": true,
+   "modular": false,
+   "assembly": false,
+   "landmark": false,
+   "scatter": true,
+   "random_scale": {
+    "min": 0.8,
+    "max": 1.25
+   },
+   "random_yaw": true,
+   "align_to_normal": 1.0,
+   "underground_depth_m": -0.0,
+   "triangles": 486,
+   "visibility_range_end_m": 100,
+   "cast_shadow": true
+  },
+  {
+   "name": "Debris_Crate_Damaged_01",
+   "category": "Coastal_Debris",
+   "subcategory": "cargo_prop",
+   "kind": "scatter",
+   "model": "Models/Coastal_Debris/Debris_Crate_Damaged_01.glb",
+   "material": "M_Shipwreck_Atlas",
+   "biomes": {
+    "tropical": 1.0
+   },
+   "zones": [
+    "beach",
+    "shoreline",
+    "coastal_grassland"
+   ],
+   "dimensions_m": {
+    "width_x": 0.95,
+    "height_y": 0.81,
+    "depth_z": 0.79
+   },
+   "footprint_radius_m": 0.51,
+   "reach_radius_m": 0.64,
+   "spawn_weight": 1.0,
+   "min_spacing_m": 1.5,
+   "slope_deg": {
+    "min": 0,
+    "max": 20
+   },
+   "elevation_m": {
+    "min": -0.3,
+    "max": 3.0
+   },
+   "collision": {
+    "required": true,
+    "shape": "box"
+   },
+   "multimesh": true,
+   "modular": false,
+   "assembly": false,
+   "landmark": false,
+   "scatter": true,
+   "random_scale": {
+    "min": 0.85,
+    "max": 1.15
+   },
+   "random_yaw": true,
+   "align_to_normal": 0.6,
+   "underground_depth_m": -0.0,
+   "triangles": 340,
+   "visibility_range_end_m": 150,
+   "cast_shadow": true,
+   "state": "damaged"
+  },
+  {
+   "name": "Debris_FishingNet_Torn_01",
+   "category": "Coastal_Debris",
+   "subcategory": "cloth_debris",
+   "kind": "scatter",
+   "model": "Models/Coastal_Debris/Debris_FishingNet_Torn_01.glb",
+   "material": "M_Shipwreck_Cloth",
+   "biomes": {
+    "tropical": 1.0
+   },
+   "zones": [
+    "beach",
+    "shoreline"
+   ],
+   "dimensions_m": {
+    "width_x": 2.02,
+    "height_y": 0.45,
+    "depth_z": 1.65
+   },
+   "footprint_radius_m": 1.29,
+   "reach_radius_m": 1.29,
+   "spawn_weight": 0.6,
+   "min_spacing_m": 2.0,
+   "slope_deg": {
+    "min": 0,
+    "max": 20
+   },
+   "elevation_m": {
+    "min": -0.3,
+    "max": 2.0
+   },
+   "collision": {
+    "required": false,
+    "shape": "none"
+   },
+   "multimesh": false,
+   "modular": false,
+   "assembly": false,
+   "landmark": false,
+   "scatter": true,
+   "random_scale": {
+    "min": 0.85,
+    "max": 1.15
+   },
+   "random_yaw": true,
+   "align_to_normal": 1.0,
+   "underground_depth_m": -0.0,
+   "triangles": 1640,
+   "visibility_range_end_m": 120,
+   "cast_shadow": true,
+   "double_sided": true
+  },
+  {
+   "name": "Debris_Planks_Cluster_01",
+   "category": "Coastal_Debris",
+   "subcategory": "scatter_small",
+   "kind": "scatter",
+   "model": "Models/Coastal_Debris/Debris_Planks_Cluster_01.glb",
+   "material": "M_Shipwreck_Atlas",
+   "biomes": {
+    "tropical": 1.0
+   },
+   "zones": [
+    "beach",
+    "shoreline"
+   ],
+   "dimensions_m": {
+    "width_x": 2.69,
+    "height_y": 0.16,
+    "depth_z": 1.5
+   },
+   "footprint_radius_m": 0.99,
+   "reach_radius_m": 1.57,
+   "spawn_weight": 1.2,
+   "min_spacing_m": 2.0,
+   "slope_deg": {
+    "min": 0,
+    "max": 25
+   },
+   "elevation_m": {
+    "min": -0.5,
+    "max": 2.5
+   },
+   "collision": {
+    "required": false,
+    "shape": "none"
+   },
+   "multimesh": true,
+   "modular": false,
+   "assembly": false,
+   "landmark": false,
+   "scatter": true,
+   "random_scale": {
+    "min": 0.8,
+    "max": 1.25
+   },
+   "random_yaw": true,
+   "align_to_normal": 1.0,
+   "underground_depth_m": -0.0,
+   "triangles": 156,
+   "visibility_range_end_m": 100,
+   "cast_shadow": false,
+   "state": "destroyed"
+  },
+  {
+   "name": "Debris_RopeCoil_Flat_01",
+   "category": "Coastal_Debris",
+   "subcategory": "scatter_small",
+   "kind": "scatter",
+   "model": "Models/Coastal_Debris/Debris_RopeCoil_Flat_01.glb",
+   "material": "M_Shipwreck_Atlas",
+   "biomes": {
+    "tropical": 1.0
+   },
+   "zones": [
+    "beach",
+    "shoreline"
+   ],
+   "dimensions_m": {
+    "width_x": 1.52,
+    "height_y": 0.06,
+    "depth_z": 0.71
+   },
+   "footprint_radius_m": 1.03,
+   "reach_radius_m": 1.16,
+   "spawn_weight": 1.2,
+   "min_spacing_m": 1.5,
+   "slope_deg": {
+    "min": 0,
+    "max": 25
+   },
+   "elevation_m": {
+    "min": -0.5,
+    "max": 2.5
+   },
+   "collision": {
+    "required": false,
+    "shape": "none"
+   },
+   "multimesh": true,
+   "modular": false,
+   "assembly": false,
+   "landmark": false,
+   "scatter": true,
+   "random_scale": {
+    "min": 0.8,
+    "max": 1.25
+   },
+   "random_yaw": true,
+   "align_to_normal": 1.0,
+   "underground_depth_m": -0.0,
+   "triangles": 1720,
+   "visibility_range_end_m": 100,
+   "cast_shadow": true
+  },
+  {
+   "name": "Wreckage_Anchor_Rusted_01",
+   "category": "Nautical_Wreckage",
+   "subcategory": "nautical_prop",
+   "kind": "scatter_large",
+   "model": "Models/Nautical_Wreckage/Wreckage_Anchor_Rusted_01.glb",
+   "material": "M_ShipwreckProps_Atlas",
+   "biomes": {
+    "tropical": 1.0
+   },
+   "zones": [
+    "beach",
+    "shoreline",
+    "shallows"
+   ],
+   "dimensions_m": {
+    "width_x": 1.62,
+    "height_y": 1.5,
+    "depth_z": 2.51
+   },
+   "footprint_radius_m": 1.99,
+   "reach_radius_m": 2.56,
+   "spawn_weight": 0.5,
+   "min_spacing_m": 3.1,
+   "slope_deg": {
+    "min": 0,
+    "max": 20
+   },
+   "elevation_m": {
+    "min": -1.5,
+    "max": 2.5
+   },
+   "collision": {
+    "required": true,
+    "shape": "convex"
+   },
+   "multimesh": false,
+   "modular": false,
+   "assembly": false,
+   "landmark": false,
+   "scatter": true,
+   "random_scale": {
+    "min": 0.9,
+    "max": 1.1
+   },
+   "random_yaw": true,
+   "align_to_normal": 0.7,
+   "underground_depth_m": -0.0,
+   "triangles": 508,
+   "visibility_range_end_m": 250,
+   "cast_shadow": true
+  },
+  {
+   "name": "Wreckage_Lantern_Damaged_01",
+   "category": "Nautical_Wreckage",
+   "subcategory": "nautical_small",
+   "kind": "scatter",
+   "model": "Models/Nautical_Wreckage/Wreckage_Lantern_Damaged_01.glb",
+   "material": "M_ShipwreckProps_Atlas",
+   "biomes": {
+    "tropical": 1.0
+   },
+   "zones": [
+    "beach",
+    "shoreline"
+   ],
+   "dimensions_m": {
+    "width_x": 0.56,
+    "height_y": 0.41,
+    "depth_z": 0.72
+   },
+   "footprint_radius_m": 0.41,
+   "reach_radius_m": 0.7,
+   "spawn_weight": 0.9,
+   "min_spacing_m": 1.0,
+   "slope_deg": {
+    "min": 0,
+    "max": 25
+   },
+   "elevation_m": {
+    "min": -0.5,
+    "max": 2.5
+   },
+   "collision": {
+    "required": false,
+    "shape": "none"
+   },
+   "multimesh": true,
+   "modular": false,
+   "assembly": false,
+   "landmark": false,
+   "scatter": true,
+   "random_scale": {
+    "min": 0.85,
+    "max": 1.2
+   },
+   "random_yaw": true,
+   "align_to_normal": 1.0,
+   "underground_depth_m": -0.0,
+   "triangles": 348,
+   "visibility_range_end_m": 100,
+   "cast_shadow": true
+  },
+  {
+   "name": "Wreckage_ShipWheel_Damaged_01",
+   "category": "Nautical_Wreckage",
+   "subcategory": "nautical_prop",
+   "kind": "scatter_large",
+   "model": "Models/Nautical_Wreckage/Wreckage_ShipWheel_Damaged_01.glb",
+   "material": "M_ShipwreckProps_Atlas",
+   "biomes": {
+    "tropical": 1.0
+   },
+   "zones": [
+    "beach",
+    "shoreline",
+    "shallows"
+   ],
+   "dimensions_m": {
+    "width_x": 1.74,
+    "height_y": 0.2,
+    "depth_z": 1.65
+   },
+   "footprint_radius_m": 0.63,
+   "reach_radius_m": 0.9,
+   "spawn_weight": 0.5,
+   "min_spacing_m": 3.0,
+   "slope_deg": {
+    "min": 0,
+    "max": 20
+   },
+   "elevation_m": {
+    "min": -1.5,
+    "max": 2.5
+   },
+   "collision": {
+    "required": true,
+    "shape": "cylinder"
+   },
+   "multimesh": false,
+   "modular": false,
+   "assembly": false,
+   "landmark": false,
+   "scatter": true,
+   "random_scale": {
+    "min": 0.9,
+    "max": 1.1
+   },
+   "random_yaw": true,
+   "align_to_normal": 0.7,
+   "underground_depth_m": -0.0,
+   "triangles": 1598,
+   "visibility_range_end_m": 250,
+   "cast_shadow": true
+  }
+ ],
+ "note": "Free sample: 12 of the 125 assets in the full pack."
+}

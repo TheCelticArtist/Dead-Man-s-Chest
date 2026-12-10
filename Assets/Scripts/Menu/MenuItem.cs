@@ -4,10 +4,12 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-// MainMenu adds this by itself to every button, slider, toggle and dropdown of the menu.
+// MainMenu and PauseMenu add this by themselves to every button, slider, toggle and dropdown.
 // When the item is selected (keyboard, gamepad or mouse):
 // - the background of the control changes color (button, slider handle, toggle box, dropdown, key button)
 // - the texts inside the control get a dark color, so they stay readable on that background
+//   (if the control has no visible background, like the ship buttons of the fog menu,
+//   its texts take the highlight color instead)
 // - the texts next to the control (Label, Value of the option rows) change color
 // Moving the mouse over an item selects it, so mouse and keyboard always light up the same item.
 public class MenuItem : MonoBehaviour, ISelectHandler, IDeselectHandler, IPointerEnterHandler
@@ -15,19 +17,25 @@ public class MenuItem : MonoBehaviour, ISelectHandler, IDeselectHandler, IPointe
     private Color rowTextColor;
     private Color controlColor;
     private Color controlTextColor;
+    private bool hasVisibleBackground;
 
     private TMP_Text[] texts;
     private Color[] normalColors;
 
-    // Called by MainMenu right after adding this component
+    // Called by MainMenu / PauseMenu right after adding this component
     public void Setup(Color rowText, Color control, Color controlText)
     {
         rowTextColor = rowText;
         controlColor = control;
         controlTextColor = controlText;
 
-        // The background of the control takes the color when selected or under the mouse
         Selectable selectable = GetComponent<Selectable>();
+
+        // A button whose Image is transparent has no visible background
+        Graphic background = selectable.targetGraphic;
+        hasVisibleBackground = background != null && background.enabled && background.color.a > 0.01f;
+
+        // The background of the control takes the color when selected or under the mouse
         ColorBlock colors = selectable.colors;
         colors.selectedColor = controlColor;
         colors.highlightedColor = controlColor;
@@ -64,8 +72,10 @@ public class MenuItem : MonoBehaviour, ISelectHandler, IDeselectHandler, IPointe
 
         for (int i = 0; i < texts.Length; i++)
         {
-            // Texts inside the control (button text, key, resolution) go dark, the others take the row color
-            Color selectedColor = texts[i].transform.IsChildOf(transform) ? controlTextColor : rowTextColor;
+            // Texts inside the control go dark (on its colored background), the others take the highlight color
+            bool insideControl = texts[i].transform.IsChildOf(transform);
+            Color selectedColor = insideControl && hasVisibleBackground ? controlTextColor : rowTextColor;
+
             texts[i].color = highlighted ? selectedColor : normalColors[i];
         }
     }

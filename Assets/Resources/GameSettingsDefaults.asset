@@ -20,10 +20,12 @@ MonoBehaviour:
   vSync: 1
   fieldOfView: 100
   retroEnabled: 1
-  pixelSize: 1.84
+  pixelSize: 2.82
   colorLevels: 30.8
-  dithering: 0.656
-  scanlines: 0.062
-  noise: 0.182
-  colorBleed: 0.459
-  wobble: 0.11
+  dithering: 1
+  vertexJitter: 1
+  affineTextures: 1
+  scanlines: 0.154
+  noise: 0.08
+  colorBleed: 0.15
+  wobble: 0.05

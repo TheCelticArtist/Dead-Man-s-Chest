@@ -17,6 +17,23 @@ public static class SaveSystem
 
     public static bool CanContinue => LastSlot > 0 && HasSave(LastSlot);
 
+    // How far the last saved game got: 0 = start (or no save at all), 1 = completed
+    public static float Progress
+    {
+        get
+        {
+            if (!CanContinue)
+                return 0f;
+
+            int taskCount = PlayerPrefs.GetInt(Key(LastSlot, "taskCount"));
+            if (taskCount <= 0)
+                return 0f;
+
+            int task = PlayerPrefs.GetInt(Key(LastSlot, "task"));
+            return Mathf.Clamp01((float)task / taskCount);
+        }
+    }
+
     public static bool HasSave(int slot)
     {
         return PlayerPrefs.HasKey(Key(slot, "scene"));

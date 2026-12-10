@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: lambert2sg
-  m_Shader: {fileID: 4800000, guid: 190dfe9eea4b4da38cc348cbd0842275, type: 3}
+  m_Shader: {fileID: 4800000, guid: e9a709ba60743b2468846d15a78f3d7d, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -38,6 +38,6 @@ Material:
     - _VertexSnapStrength: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _VertexSnapGrid: {r: 256, g: 256, b: 0, a: 0}
+    - _VertexSnapGrid: {r: 320, g: 240, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

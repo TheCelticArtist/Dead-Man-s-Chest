@@ -1,6 +1,3 @@
-// PS1 / VHS full screen effect.
-// It has no Properties: every value is a global set from C# by SettingsApplier,
-// so changing the options in game never modifies the material asset.
 Shader "DeadMansChest/Retro Effect"
 {
     SubShader
