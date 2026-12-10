@@ -21,6 +21,14 @@ Shader "DeadMansChest/Retro Lit"
         _MinLight("Minimum Light (0 = real darkness)", Color) = (0, 0, 0, 0)
         _PlayerFill("Player Light Fill (light around the player)", Range(0, 1)) = 0
 
+        [Header(Transparency)]
+        [Enum(Opaque, 0, Transparent, 1)] _Surface("Surface Type", Float) = 0
+        [Toggle(_ALPHATEST_ON)] _AlphaClip("Alpha Clip (cut out the transparent pixels)", Float) = 0
+        _Cutoff("Alpha Clip Threshold", Range(0, 1)) = 0.5
+        [HideInInspector] _SrcBlend("Src Blend", Float) = 1
+        [HideInInspector] _DstBlend("Dst Blend", Float) = 0
+        [HideInInspector] _ZWrite("ZWrite", Float) = 1
+
         [Header(Fog)]
         [Toggle] _UseAlternateFog("Use Alternate Fog", Float) = 0
 
@@ -57,6 +65,8 @@ Shader "DeadMansChest/Retro Lit"
             half _Cull;
             half4 _MinLight;
             half _PlayerFill;
+            half _Cutoff;
+            half _Surface;
         CBUFFER_END
 
         // Global values set from C# by GameSettings.SendRetroToShader (options menu)
@@ -102,6 +112,15 @@ Shader "DeadMansChest/Retro Lit"
                 strength);
             return positionCS;
         }
+
+        // Alpha Clip: pixels more transparent than the threshold are not drawn at all
+        // (leaves, torn sails, ropes, fences...). Used by all the passes, so shadows match.
+        void RetroAlphaClip(half alpha)
+        {
+            #if defined(_ALPHATEST_ON)
+                clip(alpha - _Cutoff);
+            #endif
+        }
         ENDHLSL
 
         Pass
@@ -110,13 +129,15 @@ Shader "DeadMansChest/Retro Lit"
             Tags { "LightMode" = "UniversalForwardOnly" }
 
             Cull [_Cull]
-            ZWrite On
+            Blend [_SrcBlend] [_DstBlend]
+            ZWrite [_ZWrite]
             ZTest LEqual
 
             HLSLPROGRAM
             #pragma target 3.5
             #pragma vertex RetroLitVertex
             #pragma fragment RetroLitFragment
+            #pragma shader_feature_local _ALPHATEST_ON
 
             #pragma multi_compile_instancing
             #pragma multi_compile_fog
@@ -233,6 +254,7 @@ Shader "DeadMansChest/Retro Lit"
                     affineUV,
                     saturate(_AffineStrength * _RetroAffine) * step(0.5, _RetroEnabled));
                 half4 albedo = SAMPLE_TEXTURE2D_BIAS(_BaseMap, sampler_BaseMap, uv, _MipBias) * _BaseColor;
+                RetroAlphaClip(albedo.a);
 
                 half3 normalWS = NormalizeNormalPerPixel(input.normalWS);
                 half3 lighting = input.lighting;
@@ -326,7 +348,8 @@ Shader "DeadMansChest/Retro Lit"
                 half explorationFill = saturate(1.0h - max(playerDistance - 1.0, 0.0) / 11.0);
                 color = max(color, albedo.rgb * half3(0.75h, 0.66h, 0.55h) * explorationFill * _PlayerFill);
 
-                return half4(color, albedo.a);
+                // Opaque: alpha is ignored. Transparent: the texture/color alpha decides how see-through it is.
+                return half4(color, _Surface > 0.5h ? albedo.a : 1.0h);
             }
             ENDHLSL
         }
@@ -346,6 +369,7 @@ Shader "DeadMansChest/Retro Lit"
             #pragma vertex RetroShadowVertex
             #pragma fragment RetroShadowFragment
             #pragma multi_compile_instancing
+            #pragma shader_feature_local _ALPHATEST_ON
             #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
@@ -357,12 +381,14 @@ Shader "DeadMansChest/Retro Lit"
             {
                 float4 positionOS : POSITION;
                 float3 normalOS : NORMAL;
+                float2 uv : TEXCOORD0;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             struct ShadowVaryings
             {
                 float4 positionCS : SV_POSITION;
+                float2 uv : TEXCOORD0;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -384,12 +410,14 @@ Shader "DeadMansChest/Retro Lit"
                 output.positionCS = TransformWorldToHClip(
                     ApplyShadowBias(positionWS, normalWS, lightDirectionWS));
                 output.positionCS = ApplyShadowClamping(output.positionCS);
+                output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
                 return output;
             }
 
             half4 RetroShadowFragment(ShadowVaryings input) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(input);
+                RetroAlphaClip(SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).a * _BaseColor.a);
                 return 0.0h;
             }
             ENDHLSL
@@ -410,16 +438,19 @@ Shader "DeadMansChest/Retro Lit"
             #pragma vertex RetroDepthVertex
             #pragma fragment RetroDepthFragment
             #pragma multi_compile_instancing
+            #pragma shader_feature_local _ALPHATEST_ON
 
             struct DepthAttributes
             {
                 float4 positionOS : POSITION;
+                float2 uv : TEXCOORD0;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             struct DepthVaryings
             {
                 float4 positionCS : SV_POSITION;
+                float2 uv : TEXCOORD0;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -430,17 +461,21 @@ Shader "DeadMansChest/Retro Lit"
                 UNITY_TRANSFER_INSTANCE_ID(input, output);
                 output.positionCS = SnapClipPosition(
                     TransformObjectToHClip(input.positionOS.xyz));
+                output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
                 return output;
             }
 
             half4 RetroDepthFragment(DepthVaryings input) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(input);
+                RetroAlphaClip(SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).a * _BaseColor.a);
                 return 0.0h;
             }
             ENDHLSL
         }
     }
 
+    // Sets blending, depth and render queue by itself when "Surface Type" changes
+    CustomEditor "RetroLitGUI"
     FallBack Off
 }

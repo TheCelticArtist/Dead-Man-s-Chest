@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -8,12 +9,18 @@ public static class SaveSystem
 {
     public const int SlotCount = 3;
 
+    private const string DateFormat = "dd/MM/yyyy HH:mm";
+    private const string LastSlotKey = "save_last";
+
+    // Called every time the saves change (saved or deleted). FogMenu listens to it.
+    public static event Action Changed;
+
     // Slot of the game in progress, and the task the GameManager has to start from
     public static int CurrentSlot { get; private set; } = 1;
     public static int TaskToLoad { get; private set; }
 
-    // Last slot that was saved (0 = none yet)
-    public static int LastSlot => PlayerPrefs.GetInt("save_last", 0);
+    // Last slot that was saved (0 = none)
+    public static int LastSlot => PlayerPrefs.GetInt(LastSlotKey, 0);
 
     public static bool CanContinue => LastSlot > 0 && HasSave(LastSlot);
 
@@ -37,6 +44,17 @@ public static class SaveSystem
     public static bool HasSave(int slot)
     {
         return PlayerPrefs.HasKey(Key(slot, "scene"));
+    }
+
+    public static bool HasAnySave()
+    {
+        for (int slot = 1; slot <= SlotCount; slot++)
+        {
+            if (HasSave(slot))
+                return true;
+        }
+
+        return false;
     }
 
     // Text shown on the slot buttons, e.g. "SLOT 1 - TASK 2/3 - 09/12/2026 16:30"
@@ -75,9 +93,66 @@ public static class SaveSystem
         PlayerPrefs.SetString(Key(CurrentSlot, "scene"), SceneManager.GetActiveScene().name);
         PlayerPrefs.SetInt(Key(CurrentSlot, "task"), taskIndex);
         PlayerPrefs.SetInt(Key(CurrentSlot, "taskCount"), taskCount);
-        PlayerPrefs.SetString(Key(CurrentSlot, "date"), DateTime.Now.ToString("dd/MM/yyyy HH:mm"));
-        PlayerPrefs.SetInt("save_last", CurrentSlot);
+        PlayerPrefs.SetString(Key(CurrentSlot, "date"), DateTime.Now.ToString(DateFormat, CultureInfo.InvariantCulture));
+        PlayerPrefs.SetInt(LastSlotKey, CurrentSlot);
         PlayerPrefs.Save();
+
+        Changed?.Invoke();
+    }
+
+    // Deletes one slot. If it was the one used by Continue, Continue moves to the most recent slot left.
+    public static void DeleteSlot(int slot)
+    {
+        DeleteSlotKeys(slot);
+
+        if (LastSlot == slot)
+            PlayerPrefs.SetInt(LastSlotKey, MostRecentSlot());
+
+        PlayerPrefs.Save();
+        Changed?.Invoke();
+    }
+
+    // Deletes every slot
+    public static void DeleteAll()
+    {
+        for (int slot = 1; slot <= SlotCount; slot++)
+            DeleteSlotKeys(slot);
+
+        PlayerPrefs.DeleteKey(LastSlotKey);
+        PlayerPrefs.Save();
+        Changed?.Invoke();
+    }
+
+    private static void DeleteSlotKeys(int slot)
+    {
+        PlayerPrefs.DeleteKey(Key(slot, "scene"));
+        PlayerPrefs.DeleteKey(Key(slot, "task"));
+        PlayerPrefs.DeleteKey(Key(slot, "taskCount"));
+        PlayerPrefs.DeleteKey(Key(slot, "date"));
+    }
+
+    // The slot saved most recently (0 = no saves left)
+    private static int MostRecentSlot()
+    {
+        int best = 0;
+        DateTime bestDate = DateTime.MinValue;
+
+        for (int slot = 1; slot <= SlotCount; slot++)
+        {
+            if (!HasSave(slot))
+                continue;
+
+            DateTime.TryParseExact(PlayerPrefs.GetString(Key(slot, "date")), DateFormat,
+                CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime date);
+
+            if (best == 0 || date > bestDate)
+            {
+                best = slot;
+                bestDate = date;
+            }
+        }
+
+        return best;
     }
 
     private static string Key(int slot, string field)

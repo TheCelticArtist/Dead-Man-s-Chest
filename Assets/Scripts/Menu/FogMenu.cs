@@ -37,9 +37,20 @@ public class FogMenu : MonoBehaviour
     private float appliedProgress = -2f;
     private readonly List<Selectable> usable = new List<Selectable>();
 
-    void Start()
+    void OnEnable()
     {
-        // Read once: the save doesn't change while you are in the menu
+        // Read now, and again if a save gets deleted from the menu
+        ReadProgress();
+        SaveSystem.Changed += ReadProgress;
+    }
+
+    void OnDisable()
+    {
+        SaveSystem.Changed -= ReadProgress;
+    }
+
+    private void ReadProgress()
+    {
         realProgress = SaveSystem.Progress;
     }
 
