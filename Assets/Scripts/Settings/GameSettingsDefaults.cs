@@ -20,6 +20,8 @@ public class GameSettingsDefaults : ScriptableObject
     public bool fullScreen = true;
     public bool vSync = true;
     [Range(50f, 100f)] public float fieldOfView = 60f;
+    [Tooltip("Screen brightness: 1 = normal, more = brighter dark tones, less = darker")]
+    [Range(0.5f, 2f)] public float gamma = 1f;
 
     [Header("Retro Effect")]
     public bool retroEnabled = true;
@@ -63,13 +65,14 @@ public class GameSettingsDefaults : ScriptableObject
             case Setting.Wobble:           return wobble;
             case Setting.VertexJitter:     return vertexJitter;
             case Setting.AffineTextures:   return affineTextures;
+            case Setting.Gamma:            return gamma;
             default:                       return 0f;
         }
     }
 
 #if UNITY_EDITOR
     // Called by Unity every time you change a value in the Inspector:
-    // sends the Retro Effect values to the shader so you see them right away
+    // sends the Retro Effect values (and the gamma) to the shader so you see them right away
     void OnValidate()
     {
         GameSettings.SendRetroToShader(Get);

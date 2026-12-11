@@ -25,6 +25,7 @@ Shader "DeadMansChest/Retro Effect"
             float _RetroNoise;       // 0..1
             float _RetroColorBleed;  // 0..1
             float _RetroWobble;      // 0..1
+            float _RetroGamma;       // brightness option: 1 = normal, more = brighter (works also with the effect off)
 
             // 4x4 ordered dithering pattern
             static const float Bayer[16] =
@@ -45,14 +46,25 @@ Shader "DeadMansChest/Retro Effect"
                 return SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_PointClamp, uv).rgb;
             }
 
+            // GAMMA: brightens (more than 1) or darkens (less than 1) the dark and middle tones.
+            // Works on sRGB colors. If the value was never sent (0), it counts as 1 = no change.
+            half3 ApplyGamma(half3 srgbColor)
+            {
+                float gamma = _RetroGamma > 0.001 ? _RetroGamma : 1.0;
+                return pow(saturate(srgbColor), 1.0 / gamma);
+            }
+
             half4 Frag(Varyings input) : SV_Target
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
                 float2 uv = input.texcoord;
 
-                // Effect off: return the image as it is
+                // Effect off: return the image as it is, with only the gamma
                 if (_RetroEnabled < 0.5)
-                    return half4(SampleScreen(uv), 1.0);
+                {
+                    half3 plain = LinearToSRGB(saturate(SampleScreen(uv)));
+                    return half4(SRGBToLinear(ApplyGamma(plain)), 1.0);
+                }
 
                 // PIXEL SIZE: work on a smaller grid of "big pixels"
                 float2 gridSize = _ScreenParams.xy / max(_RetroPixelSize, 1.0);
@@ -71,6 +83,9 @@ Shader "DeadMansChest/Retro Effect"
 
                 // From here on we work in sRGB (the colors as they look on screen), like old consoles did
                 color = LinearToSRGB(saturate(color));
+
+                // GAMMA: brightness option, before the color levels so the dithering stays even
+                color = ApplyGamma(color);
 
                 // NOISE: grain that changes every frame
                 float noise = Random(pixel + frac(_Time.y) * 100.0) - 0.5;

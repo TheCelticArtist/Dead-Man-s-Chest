@@ -1,0 +1,274 @@
+fileFormatVersion: 2
+guid: e4aafa8e561c46e43ac6676bd055599a
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies:
+  - type: 0
+    originalUri: Assets\models\captains_quarters\scene.bin
+    assetPath: Assets\models\captains_quarters\scene.bin
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Table_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Table_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Table_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Table_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Table_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Table_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Globe_stand_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Globe_stand_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Globe_stand_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Globe_stand_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Globe_stand_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Globe_stand_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Chair_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Chair_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Chair_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Chair_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Chair_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Chair_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Harpoon_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Harpoon_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Harpoon_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Harpoon_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Harpoon_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Harpoon_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Chest_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Chest_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Chest_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Chest_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Chest_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Chest_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Blue_Book_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Blue_Book_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Blue_Book_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Blue_Book_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Blue_Book_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Blue_Book_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Green_Book_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Green_Book_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Green_Book_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Green_Book_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Green_Book_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Green_Book_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Red_book_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Red_book_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Red_book_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Red_book_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Red_book_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Red_book_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Candles_baseColor.png
+    assetPath: Assets\models\captains_quarters\textures\Candles_baseColor.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Candles_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Candles_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Candles_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Candles_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Coins_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Coins_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Coins_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Coins_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Coins_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Coins_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Rum_Crate_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Rum_Crate_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Rum_Crate_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Rum_Crate_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Rum_Crate_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Rum_Crate_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\material_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\material_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\material_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\material_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\material_normal.png
+    assetPath: Assets\models\captains_quarters\textures\material_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\material_12_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\material_12_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\material_12_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\material_12_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\material_12_normal.png
+    assetPath: Assets\models\captains_quarters\textures\material_12_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Drawing_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Drawing_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Drawing_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Drawing_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Drawing_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Drawing_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Mask_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Mask_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Mask_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Mask_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Mask_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Mask_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Hanging_Doll_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Hanging_Doll_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Hanging_Doll_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Hanging_Doll_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Hanging_Doll_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Hanging_Doll_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Voodoo_Doll_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Voodoo_Doll_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Voodoo_Doll_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Voodoo_Doll_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Voodoo_Doll_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Voodoo_Doll_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Desk_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Desk_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Desk_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Desk_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Desk_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Desk_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Crate_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Crate_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Crate_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Crate_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Crate_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Crate_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\globe_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\globe_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\globe_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\globe_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\globe_normal.png
+    assetPath: Assets\models\captains_quarters\textures\globe_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Door_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Door_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Door_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Door_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Door_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Door_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Bowl_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Bowl_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Bowl_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Bowl_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Bowl_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Bowl_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Spoon_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Spoon_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Spoon_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Spoon_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\room_baseColor.png
+    assetPath: Assets\models\captains_quarters\textures\room_baseColor.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\room_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\room_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\room_normal.png
+    assetPath: Assets\models\captains_quarters\textures\room_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Incense_rope_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Incense_rope_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Incense_rope_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Incense_rope_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Incense_rope_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Incense_rope_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Incense_burner_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Incense_burner_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Incense_burner_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Incense_burner_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Incense_burner_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Incense_burner_normal.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Hammock_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Hammock_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Blanket_baseColor.jpeg
+    assetPath: Assets\models\captains_quarters\textures\Blanket_baseColor.jpeg
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Blanket_metallicRoughness.png
+    assetPath: Assets\models\captains_quarters\textures\Blanket_metallicRoughness.png
+  - type: 1
+    originalUri: Assets\models\captains_quarters\textures\Blanket_normal.png
+    assetPath: Assets\models\captains_quarters\textures\Blanket_normal.png
+  reportItems: []

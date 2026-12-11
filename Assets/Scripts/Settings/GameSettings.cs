@@ -32,7 +32,10 @@ public enum Setting
     // Retro effect on the 3D models (Retro Lit materials).
     // New settings always go at the END of this list: the menu rows store their setting by position.
     VertexJitter,
-    AffineTextures
+    AffineTextures,
+
+    // Screen brightness (gamma): 1 = normal, more = brighter
+    Gamma
 }
 
 // All the game settings, saved in PlayerPrefs. Toggles are stored as 0 (off) or 1 (on).
@@ -64,6 +67,7 @@ public static class GameSettings
             { Setting.Wobble,           (0.05f, 0f,   1f) },
             { Setting.VertexJitter,     (1f,    0f,   1f) },
             { Setting.AffineTextures,   (1f,    0f,   1f) },
+            { Setting.Gamma,            (1f,    0.5f, 2f) },
         };
 
     private const string BindingsKey = "settings_bindings";
@@ -154,7 +158,7 @@ public static class GameSettings
         PlayerPrefs.Save();
     }
 
-    // Sends the retro effect values to the shaders (Retro Effect filter and Retro Lit materials).
+    // Sends the retro effect values and the gamma to the shaders (Retro Effect filter and Retro Lit materials).
     // getValue gives the value of each setting.
     public static void SendRetroToShader(Func<Setting, float> getValue)
     {
@@ -168,6 +172,9 @@ public static class GameSettings
         Shader.SetGlobalFloat("_RetroWobble", getValue(Setting.Wobble));
         Shader.SetGlobalFloat("_RetroVertexSnap", getValue(Setting.VertexJitter));
         Shader.SetGlobalFloat("_RetroAffine", getValue(Setting.AffineTextures));
+
+        // Gamma works even when the retro effect is off
+        Shader.SetGlobalFloat("_RetroGamma", getValue(Setting.Gamma));
     }
 
     // Loads the keys changed by the player (called by SettingsApplier)
