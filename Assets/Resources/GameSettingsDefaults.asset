@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd3d138cb3857a340bd0508f2d6ddb5f, type: 3}
   m_Name: GameSettingsDefaults
   m_EditorClassIdentifier: Assembly-CSharp::GameSettingsDefaults
-  masterVolume: 1
-  musicVolume: 0.8
+  masterVolume: 0.75
+  musicVolume: 0.4
   effectsVolume: 1
   mouseSensitivity: 1
   fullScreen: 1
