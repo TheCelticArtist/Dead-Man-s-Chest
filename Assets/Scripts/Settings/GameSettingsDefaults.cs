@@ -12,6 +12,8 @@ public class GameSettingsDefaults : ScriptableObject
     [Range(0f, 1f)] public float masterVolume = 1f;
     [Range(0f, 1f)] public float musicVolume = 0.8f;
     [Range(0f, 1f)] public float effectsVolume = 1f;
+    [Tooltip("Dialogue: the captain's voice and the whispers")]
+    [Range(0f, 1f)] public float voiceVolume = 1f;
 
     [Header("Controls")]
     [Range(0.1f, 3f)] public float mouseSensitivity = 1f;
@@ -66,6 +68,7 @@ public class GameSettingsDefaults : ScriptableObject
             case Setting.VertexJitter:     return vertexJitter;
             case Setting.AffineTextures:   return affineTextures;
             case Setting.Gamma:            return gamma;
+            case Setting.VoiceVolume:      return voiceVolume;
             default:                       return 0f;
         }
     }

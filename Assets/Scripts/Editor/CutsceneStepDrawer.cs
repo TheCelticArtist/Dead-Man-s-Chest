@@ -29,17 +29,17 @@ public class CutsceneStepDrawer : PropertyDrawer
                 fields = new[] { "color", "duration" };
                 return "The screen becomes Color at once, then clears in Duration seconds";
             case StepType.Line:
-                fields = new[] { "text", "sound", "duration" };
-                return "Subtitle, with an optional voice in Sound. Duration 0 = automatic";
+                fields = new[] { "text", "sound", "volume", "duration" };
+                return "Subtitle, with an optional voice in Sound (Volume = its volume). Duration 0 = automatic";
             case StepType.Wait:
                 fields = new[] { "duration" };
                 return "Waits Duration seconds";
             case StepType.Sound:
-                fields = new[] { "sound", "target" };
-                return "Plays Sound. With a Target (GameObject with an AudioSource) it plays from there, without Sound it plays the Target's clip";
+                fields = new[] { "sound", "volume", "target" };
+                return "Plays Sound at Volume. With a Target (GameObject with an AudioSource) it plays from there, without Sound it plays the Target's clip";
             case StepType.Page:
-                fields = new[] { "text" };
-                return "Shows a page (diary, report) until the player presses the interact key";
+                fields = new[] { "text", "sound", "volume" };
+                return "Shows a page (diary, report) until the player presses the interact key. Sound = optional voice reading it (stops when the page closes)";
             case StepType.Show:
                 fields = new[] { "target" };
                 return "Activates Target";

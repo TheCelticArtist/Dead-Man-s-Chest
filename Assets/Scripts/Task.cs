@@ -13,10 +13,12 @@ public abstract class Task : MonoBehaviour
     [Tooltip("Line the captain says when the task starts")]
     [TextArea] public string startLine;
     public AudioClip startVoice;
+    [Range(0f, 1f)] public float startVolume = 1f;
 
     [Tooltip("Line the captain says when the task is complete")]
     [TextArea] public string endLine;
     public AudioClip endVoice;
+    [Range(0f, 1f)] public float endVolume = 1f;
 
     [Tooltip("Where the player appears when a save starts from this task (empty = where he is in the scene)")]
     public Transform loadPoint;
@@ -31,7 +33,7 @@ public abstract class Task : MonoBehaviour
     public void StartTask()
     {
         DayCycle.GoTo(hour);
-        Subtitles.Say(startLine, startVoice);
+        Subtitles.Say(startLine, startVoice, startVolume);
         OnBegin.Invoke();
         Begin();
     }
@@ -49,7 +51,7 @@ public abstract class Task : MonoBehaviour
     {
         // Say the end line, then wait until no line is on screen,
         // so the next task's line doesn't cover it
-        Subtitles.Say(endLine, endVoice);
+        Subtitles.Say(endLine, endVoice, endVolume);
 
         while (Subtitles.IsShowing)
             yield return null;

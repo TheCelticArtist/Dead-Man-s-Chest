@@ -13,6 +13,7 @@ public class SettingsApplier : MonoBehaviour
     private const string MasterParameter = "MasterVolume";
     private const string MusicParameter = "MusicVolume";
     private const string EffectsParameter = "EffectsVolume";
+    private const string VoiceParameter = "VoiceVolume";
 
     // Start, not Awake: AudioMixer.SetFloat doesn't work in Awake
     void Start()
@@ -33,6 +34,7 @@ public class SettingsApplier : MonoBehaviour
         SetVolume(MasterParameter, Setting.MasterVolume);
         SetVolume(MusicParameter, Setting.MusicVolume);
         SetVolume(EffectsParameter, Setting.EffectsVolume);
+        SetVolume(VoiceParameter, Setting.VoiceVolume);
 
         // Screen (resolution is applied by ResolutionDropdown)
         bool fullScreen = GameSettings.GetBool(Setting.FullScreen);

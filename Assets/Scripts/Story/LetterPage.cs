@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 // A page of text over the screen: the diary letters and the Navy report.
 // Put it on the game Canvas (always active) and drag in the page panel and its texts.
 // The Page step of a Cutscene opens it and waits until the player presses the interact key.
+// It can also play a voice reading the page: it stops when the page is closed.
 public class LetterPage : MonoBehaviour
 {
     [Tooltip("The panel shown with the page (it's hidden at the start)")]
@@ -35,20 +36,23 @@ public class LetterPage : MonoBehaviour
         page.SetActive(false);
     }
 
-    // Shows the page and waits until the player closes it
-    public static IEnumerator Show(string text)
+    // Shows the page (with an optional voice reading it) and waits until the player closes it
+    public static IEnumerator Show(string text, AudioClip voice = null, float volume = 1f)
     {
         if (instance == null)
             yield break;
 
-        yield return instance.ShowRoutine(text);
+        yield return instance.ShowRoutine(text, voice, volume);
     }
 
-    private IEnumerator ShowRoutine(string text)
+    private IEnumerator ShowRoutine(string text, AudioClip voice, float volume)
     {
         bodyText.text = text;
         hintText.text = "";
         page.SetActive(true);
+
+        // The voice plays from the Subtitles AudioSource (Voices group of the mixer)
+        Subtitles.PlayVoice(voice, volume);
 
         yield return new WaitForSeconds(minTime);
 
@@ -57,6 +61,10 @@ public class LetterPage : MonoBehaviour
         // Wait for the interact key (ignored while the game is paused)
         while (PauseMenu.IsPaused || !interactAction.action.WasPressedThisFrame())
             yield return null;
+
+        // Page closed: the voice stops too, even if it wasn't over
+        if (voice != null)
+            Subtitles.StopVoice();
 
         page.SetActive(false);
     }

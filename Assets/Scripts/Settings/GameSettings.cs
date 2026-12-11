@@ -35,7 +35,10 @@ public enum Setting
     AffineTextures,
 
     // Screen brightness (gamma): 1 = normal, more = brighter
-    Gamma
+    Gamma,
+
+    // Volume of the captain's voice and the whispers (Voices group of the MainMixer)
+    VoiceVolume
 }
 
 // All the game settings, saved in PlayerPrefs. Toggles are stored as 0 (off) or 1 (on).
@@ -68,6 +71,7 @@ public static class GameSettings
             { Setting.VertexJitter,     (1f,    0f,   1f) },
             { Setting.AffineTextures,   (1f,    0f,   1f) },
             { Setting.Gamma,            (1f,    0.5f, 2f) },
+            { Setting.VoiceVolume,      (1f,    0f,   1f) },
         };
 
     private const string BindingsKey = "settings_bindings";

@@ -30,6 +30,7 @@ public class CutsceneStep
     public StepType type;
     [TextArea(2, 8)] public string text;
     public AudioClip sound;
+    [Range(0f, 1f)] public float volume = 1f;
     public float duration;
     public GameObject target;
     public Color color = Color.black;
@@ -105,7 +106,7 @@ public class Cutscene : Task
 
             case StepType.Line:
                 // Duration 0 = as long as the subtitle lasts
-                float lineTime = Subtitles.Say(step.text, step.sound);
+                float lineTime = Subtitles.Say(step.text, step.sound, step.volume);
                 return new WaitForSeconds(step.duration > 0f ? step.duration : lineTime);
 
             case StepType.Wait:
@@ -116,7 +117,7 @@ public class Cutscene : Task
                 return null;
 
             case StepType.Page:
-                return LetterPage.Show(step.text);
+                return LetterPage.Show(step.text, step.sound, step.volume);
 
             case StepType.Show:
                 step.target.SetActive(true);
@@ -143,23 +144,26 @@ public class Cutscene : Task
 
     private void PlaySound(CutsceneStep step)
     {
-        // No Target: the sound plays from the cutscene's Sound Source (no clip yet = nothing)
+        // No Target: the sound plays from the cutscene's Sound Source (no clip yet = nothing).
+        // Volume 1 = the Volume of the Sound Source, 0.5 = half of it.
         if (step.target == null)
         {
             if (step.sound != null)
-                soundSource.PlayOneShot(step.sound);
+                soundSource.PlayOneShot(step.sound, step.volume);
 
             return;
         }
 
         // With a Target (an AudioSource in the scene, e.g. whispers in the hold):
-        // it's activated and plays the step's sound, or its own clip if the step has none
+        // it's activated and plays the step's sound, or its own clip if the step has none.
+        // The step's Volume becomes the Volume of that AudioSource.
         step.target.SetActive(true);
         AudioSource source = step.target.GetComponent<AudioSource>();
 
         if (step.sound != null)
             source.clip = step.sound;
 
+        source.volume = step.volume;
         source.Play();
     }
 

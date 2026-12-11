@@ -15,10 +15,12 @@ MonoBehaviour:
   masterVolume: 0.75
   musicVolume: 0.4
   effectsVolume: 1
+  voiceVolume: 1
   mouseSensitivity: 1
   fullScreen: 1
   vSync: 1
   fieldOfView: 100
+  gamma: 1
   retroEnabled: 1
   pixelSize: 2.82
   colorLevels: 30.8
