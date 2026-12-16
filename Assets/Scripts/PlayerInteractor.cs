@@ -36,8 +36,13 @@ public class PlayerInteractor : MonoBehaviour
 
         Target = FindTarget();
 
-        if (Target != null && interactAction.action.WasPressedThisFrame())
-            Target.interact();
+        if (Target == null || !interactAction.action.WasPressedThisFrame())
+            return;
+
+        // Every Interactable on that object reacts (e.g. a TaskTarget and a Spyglass on the same spyglass):
+        // the ones that aren't waited for by a task just do nothing
+        foreach (Interactable interactable in ((Component)Target).GetComponents<Interactable>())
+            interactable.interact();
     }
 
     // Returns the Interactable in front of the camera, or null
@@ -49,8 +54,8 @@ public class PlayerInteractor : MonoBehaviour
         if (!Physics.Raycast(ray, out RaycastHit hit, interactDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
             return null;
 
-        // The collider must be on the same GameObject as the Interactable script
-        hit.collider.TryGetComponent(out Interactable interactable);
-        return interactable;
+        // The Interactable can be on the collider's GameObject or on one of its parents
+        // (e.g. a sail made of several meshes, each with its own Mesh Collider)
+        return hit.collider.GetComponentInParent<Interactable>();
     }
 }

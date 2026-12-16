@@ -9,7 +9,7 @@ using UnityEngine.Rendering;
 public class SpyglassTask : Task
 {
     [Header("Spyglass")]
-    [Tooltip("Where the spyglass goes when it's in hand (an empty child of the Main Camera)")]
+    [Tooltip("Where the spyglass goes when it's in hand (an empty child of the Main Camera). Empty = in front of the camera")]
     [SerializeField] private Transform holdPoint;
     [Tooltip("Layer rendered only by the overlay camera, so the held spyglass never goes through objects")]
     [SerializeField] private string heldLayer = "HeldItem";
@@ -27,7 +27,7 @@ public class SpyglassTask : Task
     [SerializeField] private AudioSource raiseSound;
 
     [Header("Land")]
-    [Tooltip("The land to find (far away at sea)")]
+    [Tooltip("The land to find (e.g. the Terrain): the middle of its model counts, not its pivot. Empty = the task ends after looking for a few seconds")]
     [SerializeField] private Transform land;
     [Tooltip("Degrees from the center of the view where the land counts as found")]
     [SerializeField] private float foundAngle = 4f;
@@ -60,6 +60,14 @@ public class SpyglassTask : Task
     {
         Current = this;
         Objective.Show(pickUpMessage);
+
+        // Missing fields: a message in the Console says what to fill in
+        if (interactAction == null)
+            Debug.LogWarning("SpyglassTask: Interact Action is empty, the spyglass can't be raised", this);
+        if (land == null)
+            Debug.LogWarning("SpyglassTask: Land is empty, the task will end after looking for a few seconds", this);
+        if (FindFirstObjectByType<Spyglass>() == null)
+            Debug.LogWarning("SpyglassTask: no object has the Spyglass component", this);
     }
 
     // Called by the Spyglass when the player interacts with it
@@ -80,11 +88,21 @@ public class SpyglassTask : Task
         startScale = t.localScale;
         startLayer = t.gameObject.layer;
 
-        // In hand: no collider, drawn by the overlay camera
-        spyglass.GetComponent<Collider>().enabled = false;
+        // In hand: no colliders (also the ones of its children), drawn by the overlay camera
+        SetColliders(t, false);
         SetLayer(t, LayerMask.NameToLayer(heldLayer));
-        t.SetParent(holdPoint);
-        t.localPosition = Vector3.zero;
+        if (holdPoint != null)
+        {
+            t.SetParent(holdPoint);
+            t.localPosition = Vector3.zero;
+        }
+        else
+        {
+            // No hold point: a bit to the right and below the center of the view
+            t.SetParent(Camera.main.transform);
+            t.localPosition = new Vector3(0.25f, -0.2f, 0.5f);
+        }
+
         t.localRotation = Quaternion.identity;
 
         Objective.Show(lookMessage);
@@ -99,15 +117,25 @@ public class SpyglassTask : Task
             return;
 
         // Interact key: raise or lower the spyglass (not in the same frame it was picked up)
-        if (interactAction.action.WasPressedThisFrame() && Time.frameCount != pickUpFrame)
+        if (interactAction != null && interactAction.action.WasPressedThisFrame() && Time.frameCount != pickUpFrame)
             SetLooking(!isLooking);
 
-        if (!isLooking || land == null)
+        if (!isLooking)
             return;
+
+        if (land == null)
+        {
+            // No land set: it's found after looking around for a while
+            onLandTime += Time.deltaTime;
+            if (onLandTime >= foundTime + 3f)
+                StartCoroutine(LandFound());
+
+            return;
+        }
 
         // Is the land in the middle of the view?
         Transform cam = Camera.main.transform;
-        float angle = Vector3.Angle(cam.forward, land.position - cam.position);
+        float angle = Vector3.Angle(cam.forward, LandCenter() - cam.position);
 
         if (angle < foundAngle)
             onLandTime += Time.deltaTime;
@@ -163,7 +191,7 @@ public class SpyglassTask : Task
         t.localRotation = startRotation;
         t.localScale = startScale;
         SetLayer(t, startLayer);
-        spyglass.GetComponent<Collider>().enabled = true;
+        SetColliders(t, true);
 
         isHolding = false;
         Current = null;
@@ -176,6 +204,32 @@ public class SpyglassTask : Task
         // Leaving the scene while looking: no zoom left behind
         if (isLooking)
             FirstPersonController.ZoomFactor = 1f;
+    }
+
+    // The middle of the land's model (a Terrain's pivot is a corner, not its middle)
+    private Vector3 LandCenter()
+    {
+        Renderer[] renderers = land.GetComponentsInChildren<Renderer>();
+        if (renderers.Length > 0)
+        {
+            Bounds bounds = renderers[0].bounds;
+            foreach (Renderer part in renderers)
+                bounds.Encapsulate(part.bounds);
+            return bounds.center;
+        }
+
+        // A Terrain has no Renderer, but its collider has the right size
+        Collider shape = land.GetComponentInChildren<Collider>();
+        if (shape != null)
+            return shape.bounds.center;
+
+        return land.position;
+    }
+
+    private static void SetColliders(Transform root, bool enabled)
+    {
+        foreach (Collider part in root.GetComponentsInChildren<Collider>(true))
+            part.enabled = enabled;
     }
 
     private static void SetLayer(Transform root, int layer)
