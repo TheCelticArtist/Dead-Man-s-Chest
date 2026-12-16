@@ -9046,6 +9046,14 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1472695995}
+    - target: {fileID: 7405323660658696107, guid: d32fcd2a3b2334746bf5f03313cb279c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Back
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405323660658696107, guid: d32fcd2a3b2334746bf5f03313cb279c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MainMenu, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 7407381447094986834, guid: d32fcd2a3b2334746bf5f03313cb279c, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
