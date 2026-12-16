@@ -3649,6 +3649,18 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1706771572425957815, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: sound
+      value: 
+      objectReference: {fileID: 8300000, guid: 67dae7d043b10574db05526a6cc8e750, type: 3}
+    - target: {fileID: 1706771572425957815, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: voice
+      value: 
+      objectReference: {fileID: 8300000, guid: 67dae7d043b10574db05526a6cc8e750, type: 3}
+    - target: {fileID: 1706771572425957815, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: soundSource
+      value: 
+      objectReference: {fileID: 1506257243}
     - target: {fileID: 1754864541586152805, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -3690,6 +3702,18 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1837891717072224369, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: sound
+      value: 
+      objectReference: {fileID: 8300000, guid: 5b3068274d66453459902653688d0a41, type: 3}
+    - target: {fileID: 1837891717072224369, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: voice
+      value: 
+      objectReference: {fileID: 8300000, guid: 5b3068274d66453459902653688d0a41, type: 3}
+    - target: {fileID: 1837891717072224369, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: soundSource
+      value: 
+      objectReference: {fileID: 1506257243}
+    - target: {fileID: 1837891717072224369, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
       propertyPath: hideWhenUsed
       value: 1
       objectReference: {fileID: 0}
@@ -3709,14 +3733,62 @@ PrefabInstance:
       propertyPath: m_Name
       value: Environment
       objectReference: {fileID: 0}
+    - target: {fileID: 3070384426753700360, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: sound
+      value: 
+      objectReference: {fileID: 8300000, guid: 31821229ea7dc9f47a4677a27562e918, type: 3}
+    - target: {fileID: 3070384426753700360, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: voice
+      value: 
+      objectReference: {fileID: 8300000, guid: 31821229ea7dc9f47a4677a27562e918, type: 3}
+    - target: {fileID: 3070384426753700360, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: soundSource
+      value: 
+      objectReference: {fileID: 1506257243}
     - target: {fileID: 3594825909621380977, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4004043546403214363, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: sound
+      value: 
+      objectReference: {fileID: 8300000, guid: 5b3068274d66453459902653688d0a41, type: 3}
+    - target: {fileID: 4004043546403214363, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: voice
+      value: 
+      objectReference: {fileID: 8300000, guid: 5b3068274d66453459902653688d0a41, type: 3}
+    - target: {fileID: 4004043546403214363, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: soundSource
+      value: 
+      objectReference: {fileID: 1506257243}
+    - target: {fileID: 4004043546403214363, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
       propertyPath: hideWhenUsed
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4004043546403214363, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: OnUsed.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4004043546403214363, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: OnUsed.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 11500000, guid: 87ac6b584bcee4b4aaceb7c7b32eeea3, type: 3}
+    - target: {fileID: 4004043546403214363, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: OnUsed.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4075168258409229917, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: sound
+      value: 
+      objectReference: {fileID: 8300000, guid: a39d7a81c4f77b745afed7b3b1b8a3df, type: 3}
+    - target: {fileID: 4075168258409229917, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: voice
+      value: 
+      objectReference: {fileID: 8300000, guid: a39d7a81c4f77b745afed7b3b1b8a3df, type: 3}
+    - target: {fileID: 4075168258409229917, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: soundSource
+      value: 
+      objectReference: {fileID: 1506257243}
     - target: {fileID: 4145750950895302627, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
       propertyPath: m_LocalPosition.y
       value: 13.452663
@@ -3797,10 +3869,46 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -3.46
       objectReference: {fileID: 0}
+    - target: {fileID: 6523823658645968036, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: sound
+      value: 
+      objectReference: {fileID: 8300000, guid: a39d7a81c4f77b745afed7b3b1b8a3df, type: 3}
+    - target: {fileID: 6523823658645968036, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: voice
+      value: 
+      objectReference: {fileID: 8300000, guid: a39d7a81c4f77b745afed7b3b1b8a3df, type: 3}
+    - target: {fileID: 6523823658645968036, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: soundSource
+      value: 
+      objectReference: {fileID: 1506257243}
+    - target: {fileID: 6583756812902011993, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: sound
+      value: 
+      objectReference: {fileID: 8300000, guid: 68769506b17edce4d85edd7618cfcc25, type: 3}
+    - target: {fileID: 6583756812902011993, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: voice
+      value: 
+      objectReference: {fileID: 8300000, guid: 68769506b17edce4d85edd7618cfcc25, type: 3}
+    - target: {fileID: 6583756812902011993, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: soundSource
+      value: 
+      objectReference: {fileID: 1506257243}
     - target: {fileID: 7413616910879633101, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7433548189700747523, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: sound
+      value: 
+      objectReference: {fileID: 8300000, guid: 67dae7d043b10574db05526a6cc8e750, type: 3}
+    - target: {fileID: 7433548189700747523, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: voice
+      value: 
+      objectReference: {fileID: 8300000, guid: 67dae7d043b10574db05526a6cc8e750, type: 3}
+    - target: {fileID: 7433548189700747523, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: soundSource
+      value: 
+      objectReference: {fileID: 1506257243}
     - target: {fileID: 7433548189700747523, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
       propertyPath: hideWhenUsed
       value: 1
@@ -4259,7 +4367,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Cutscene
   hour: -1
   startLine: 
-  startVoice: {fileID: 0}
+  startVoice: {fileID: 8300000, guid: b335309b63a275d458161631e4c59f42, type: 3}
   startVolume: 1
   endLine: 
   endVoice: {fileID: 0}
@@ -4977,7 +5085,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Cutscene
   hour: -1
   startLine: 
-  startVoice: {fileID: 0}
+  startVoice: {fileID: 8300000, guid: b335309b63a275d458161631e4c59f42, type: 3}
   startVolume: 1
   endLine: 
   endVoice: {fileID: 0}
@@ -5269,7 +5377,7 @@ MonoBehaviour:
   startVoice: {fileID: 8300000, guid: 92500f4716bf9844da29560ff0f133f0, type: 3}
   startVolume: 0.42
   endLine: 
-  endVoice: {fileID: 0}
+  endVoice: {fileID: 8300000, guid: e81b89258eec08647b171525ace4138a, type: 3}
   endVolume: 1
   loadPoint: {fileID: 1030702170}
   OnBegin:
@@ -6096,7 +6204,7 @@ MonoBehaviour:
   - {fileID: 2059065260}
   player: {fileID: 764291906}
   endScene: MainMenu
-  testStartTask: 20
+  testStartTask: 14
 --- !u!4 &1076239976
 Transform:
   m_ObjectHideFlags: 0
@@ -7004,7 +7112,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Cutscene
   hour: 11
   startLine: 
-  startVoice: {fileID: 0}
+  startVoice: {fileID: 8300000, guid: d270731d9f9c4e346988063a6677b25e, type: 3}
   startVolume: 1
   endLine: 
   endVoice: {fileID: 0}
@@ -8570,7 +8678,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Cutscene
   hour: -1
   startLine: 
-  startVoice: {fileID: 0}
+  startVoice: {fileID: 8300000, guid: b335309b63a275d458161631e4c59f42, type: 3}
   startVolume: 1
   endLine: 
   endVoice: {fileID: 0}
@@ -8950,7 +9058,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Cutscene
   hour: 6.5
   startLine: 
-  startVoice: {fileID: 0}
+  startVoice: {fileID: 8300000, guid: d270731d9f9c4e346988063a6677b25e, type: 3}
   startVolume: 1
   endLine: 
   endVoice: {fileID: 0}
