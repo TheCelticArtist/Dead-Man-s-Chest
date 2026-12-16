@@ -3043,7 +3043,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Cutscene
   hour: 17
   startLine: 
-  startVoice: {fileID: 0}
+  startVoice: {fileID: 8300000, guid: e81b89258eec08647b171525ace4138a, type: 3}
   startVolume: 1
   endLine: 
   endVoice: {fileID: 0}
@@ -4764,8 +4764,8 @@ MonoBehaviour:
     value: 0
   - type: 5
     text: "The treasure\u2026 I have to make sure it's safe."
-    sound: {fileID: 0}
-    volume: 0
+    sound: {fileID: 8300000, guid: 069d69e29826e4f45b6a7a395e94f84e, type: 3}
+    volume: 0.5
     duration: 0
     target: {fileID: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
@@ -6096,7 +6096,7 @@ MonoBehaviour:
   - {fileID: 2059065260}
   player: {fileID: 764291906}
   endScene: MainMenu
-  testStartTask: 10
+  testStartTask: 20
 --- !u!4 &1076239976
 Transform:
   m_ObjectHideFlags: 0
@@ -9452,7 +9452,7 @@ MonoBehaviour:
     value: 0
   - type: 7
     text: 
-    sound: {fileID: 0}
+    sound: {fileID: 8300000, guid: 565b04e7b540203428e4c5781cb0e0d2, type: 3}
     volume: 0.6
     duration: 0
     target: {fileID: 1167968674}
