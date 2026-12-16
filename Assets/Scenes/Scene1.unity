@@ -2803,6 +2803,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Music
       objectReference: {fileID: 0}
+    - target: {fileID: 4302902617250725149, guid: 6796db10ea9fcaf4da18463959b2f616, type: 3}
+      propertyPath: m_Volume
+      value: 0.288
+      objectReference: {fileID: 0}
     - target: {fileID: 8486159593660596674, guid: 6796db10ea9fcaf4da18463959b2f616, type: 3}
       propertyPath: OutputAudioMixerGroup
       value: 
@@ -3030,40 +3034,40 @@ MonoBehaviour:
     value: 0
   - type: 7
     text: 
-    sound: {fileID: 0}
-    volume: 0.5
+    sound: {fileID: 8300000, guid: fa2363b9054c0244290f794699c4b3b3, type: 3}
+    volume: 1
     duration: 0
-    target: {fileID: 0}
+    target: {fileID: 326973483}
     color: {r: 0, g: 0, b: 0, a: 0}
     value: 0
   - type: 5
     text: "<i>\u2026load the powder, faster, faster\u2026</i>"
-    sound: {fileID: 0}
-    volume: 0
+    sound: {fileID: 8300000, guid: 6eb39bd2c2f86514cb985ec00d71e6d5, type: 3}
+    volume: 0.42
     duration: 0
     target: {fileID: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     value: 0
   - type: 5
     text: "<i>\u2026Lord, please, let me see my daughter again\u2026</i>"
-    sound: {fileID: 0}
-    volume: 0
+    sound: {fileID: 8300000, guid: 6c30e49cb87312745922cb1c36a22e30, type: 3}
+    volume: 0.42
     duration: 0
     target: {fileID: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     value: 0
   - type: 5
-    text: "<i>\u2026why is that ship so silent? Where is her crew?\u2026</i>"
-    sound: {fileID: 0}
-    volume: 0
+    text: "<i>\u2026why is that ship so silent? Where is the crew?\u2026</i>"
+    sound: {fileID: 8300000, guid: 8eccd0f1365cee14a916e6cd87108b0b, type: 3}
+    volume: 0.42
     duration: 0
     target: {fileID: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     value: 0
   - type: 5
     text: "<i>\u2026so cold\u2026 the water is so cold\u2026</i>"
-    sound: {fileID: 0}
-    volume: 0
+    sound: {fileID: 8300000, guid: a28e56d0ebf20804488191125132181b, type: 3}
+    volume: 0.42
     duration: 0
     target: {fileID: 326973483}
     color: {r: 0, g: 0, b: 0, a: 0}
@@ -3078,16 +3082,16 @@ MonoBehaviour:
     value: 0
   - type: 5
     text: "Who\u2026 who said that?!"
-    sound: {fileID: 0}
-    volume: 0
+    sound: {fileID: 8300000, guid: 3233c67c92c4e0348ae50001e652ff66, type: 3}
+    volume: 0.42
     duration: 0
     target: {fileID: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     value: 0
   - type: 5
     text: "They're miles away\u2026 How can I hear their thoughts?"
-    sound: {fileID: 0}
-    volume: 0
+    sound: {fileID: 8300000, guid: 549149ce21e626e4e87b1824a4ff3ae1, type: 3}
+    volume: 0.42
     duration: 0
     target: {fileID: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
@@ -3153,9 +3157,9 @@ AudioSource:
   m_GameObject: {fileID: 326973483}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 3225616165469688063, guid: 6cf142c2a886ef941abbbd04c8350420, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: fa2363b9054c0244290f794699c4b3b3, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -4962,8 +4966,8 @@ MonoBehaviour:
   startLine: 'The sails will rip away with this wind!
 
 '
-  startVoice: {fileID: 0}
-  startVolume: 1
+  startVoice: {fileID: 8300000, guid: 92500f4716bf9844da29560ff0f133f0, type: 3}
+  startVolume: 0.42
   endLine: 
   endVoice: {fileID: 0}
   endVolume: 1
@@ -4985,7 +4989,19 @@ MonoBehaviour:
         m_CallState: 2
   OnComplete:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1491442249}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   targets:
   - {fileID: 1474587248}
   - {fileID: 1860899207}
@@ -5727,7 +5743,7 @@ MonoBehaviour:
   - {fileID: 2059065260}
   player: {fileID: 764291906}
   endScene: MainMenu
-  testStartTask: 0
+  testStartTask: 10
 --- !u!4 &1076239976
 Transform:
   m_ObjectHideFlags: 0
@@ -6630,16 +6646,16 @@ MonoBehaviour:
     value: 0
   - type: 5
     text: "AAAGH! My hand! The sun\u2026 it's burning me!"
-    sound: {fileID: 0}
-    volume: 0
+    sound: {fileID: 8300000, guid: b3bde6d0ac400894681fca475fe887a8, type: 3}
+    volume: 0.42
     duration: 0
     target: {fileID: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     value: 0
   - type: 5
     text: "I have to get out of the light\u2026"
-    sound: {fileID: 0}
-    volume: 0
+    sound: {fileID: 8300000, guid: df026faf0c60b08449dbc58c885ec50c, type: 3}
+    volume: 0.42
     duration: 0
     target: {fileID: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
@@ -6964,9 +6980,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractTask
   hour: 15.5
-  startLine: "Take this you bastards\u2026\r\n"
-  startVoice: {fileID: 0}
-  startVolume: 1
+  startLine: "<i>Take this you bastards\u2026</i>\r\n"
+  startVoice: {fileID: 8300000, guid: dc564770343b45847b785a700683042b, type: 3}
+  startVolume: 0.42
   endLine: 
   endVoice: {fileID: 0}
   endVolume: 1
@@ -6991,7 +7007,7 @@ MonoBehaviour:
       m_Calls: []
   targets:
   - {fileID: 2143956350}
-  objective: 'Fire the cannons: press {key} on each cannon ({count} left) '
+  objective: 'Fire the cannon: press {key} on the cannon '
 --- !u!1 &1488389237
 GameObject:
   m_ObjectHideFlags: 0
@@ -7230,9 +7246,9 @@ AudioSource:
   m_GameObject: {fileID: 1491442249}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 3225616165469688063, guid: 6cf142c2a886ef941abbbd04c8350420, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 35274b4b22ed0594b97945483ce659a4, type: 3}
+  m_Resource: {fileID: 8300000, guid: 4f8c5ffd49ca4644ba427519cefc5650, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -7746,8 +7762,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractTask
   hour: 9.5
   startLine: "Ugh, I'm so hungry\u2026 and so thirsty\u2026"
-  startVoice: {fileID: 0}
-  startVolume: 1
+  startVoice: {fileID: 8300000, guid: 5c1bbad2008686c408226ef44b519ffd, type: 3}
+  startVolume: 0.42
   endLine: 
   endVoice: {fileID: 0}
   endVolume: 1
@@ -8021,11 +8037,10 @@ MonoBehaviour:
     text: '3rd of July
 
 
+      Dear Janet,
 
-      Janet,
-
-      something is wrong. I woke up at my
-      desk with no memory of the night, and the crew is gone. Not one man aboard,
+      something is wrong. I woke up at
+      my desk with no memory of the night, and the crew is gone. Not one man aboard,
       yet the boats are all in their place.
 
       I can''t eat. Everything tastes
@@ -8035,13 +8050,12 @@ MonoBehaviour:
       I''m writing to you from the dark of my cabin. Don''t worry,
       my love. I''m coming home.
 
-      David Jones-Archer IV
 
+      Yours,
 
-
-'
-    sound: {fileID: 0}
-    volume: 0
+      David Jones-Archer IV'
+    sound: {fileID: 8300000, guid: b9514abd8b3336d4387a6fd33227febb, type: 3}
+    volume: 0.42
     duration: 0
     target: {fileID: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
@@ -8077,8 +8091,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SweepTask
   hour: 7.5
   startLine: "What the hell happened here\u2026 my head is all jumbled\u2026"
-  startVoice: {fileID: 0}
-  startVolume: 1
+  startVoice: {fileID: 8300000, guid: 27b92533383c0e843aebf9f212498163, type: 3}
+  startVolume: 0.42
   endLine: 
   endVoice: {fileID: 0}
   endVolume: 1
@@ -8355,17 +8369,17 @@ MonoBehaviour:
     color: {r: 1, g: 1, b: 1, a: 0}
     value: 0
   - type: 5
-    text: AAAAAA, today the sunlight is so strong !
-    sound: {fileID: 0}
-    volume: 1
+    text: AAAAAA, today the sunlight is so strong!
+    sound: {fileID: 8300000, guid: de546e3a51da66840a23bdac2a30fd5c, type: 3}
+    volume: 0.42
     duration: 0
     target: {fileID: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
     value: 0
   - type: 5
     text: Where are my crew mates ?
-    sound: {fileID: 0}
-    volume: 1
+    sound: {fileID: 8300000, guid: 391983a15cd66144da5489d8b23e4b5d, type: 3}
+    volume: 0.42
     duration: 0
     target: {fileID: 0}
     color: {r: 0, g: 0, b: 0, a: 0}
@@ -8538,8 +8552,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractTask
   hour: 0
   startLine: "Ugh, I'm so hungry\u2026 and so thirsty\u2026"
-  startVoice: {fileID: 0}
-  startVolume: 1
+  startVoice: {fileID: 8300000, guid: 5c1bbad2008686c408226ef44b519ffd, type: 3}
+  startVolume: 0.42
   endLine: 
   endVoice: {fileID: 0}
   endVolume: 1
