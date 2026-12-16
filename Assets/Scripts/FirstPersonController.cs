@@ -6,6 +6,9 @@ public class FirstPersonController : MonoBehaviour
     // True during the cutscenes: the player doesn't move or look around
     public static bool Locked;
 
+    // Zoom (e.g. the spyglass): multiplies the field of view and the look speed. 1 = no zoom.
+    public static float ZoomFactor = 1f;
+
     private Camera cam;
     private Rigidbody rb;
 
@@ -53,8 +56,8 @@ public class FirstPersonController : MonoBehaviour
         if (PauseMenu.IsPaused)
             return;
 
-        // Field of view from the options menu
-        cam.fieldOfView = GameSettings.Get(Setting.FieldOfView);
+        // Field of view from the options menu (narrower when zooming)
+        cam.fieldOfView = GameSettings.Get(Setting.FieldOfView) * ZoomFactor;
 
         // During a cutscene the player stands still (FixedUpdate moves him with 0 input)
         if (Locked)
@@ -104,8 +107,9 @@ public class FirstPersonController : MonoBehaviour
 
     private void LookAround(Vector2 input)
     {
-        // Mouse sensitivity from the options menu multiplies the base sensitivity
-        float timeScaledRotationSpeed = lookSensitivity * GameSettings.Get(Setting.MouseSensitivity) * Time.deltaTime;
+        // Mouse sensitivity from the options menu multiplies the base sensitivity.
+        // When zooming the view turns slower, so aiming stays precise.
+        float timeScaledRotationSpeed = lookSensitivity * GameSettings.Get(Setting.MouseSensitivity) * ZoomFactor * Time.deltaTime;
 
         // Left/right: the whole body turns
         transform.Rotate(0f, input.x * timeScaledRotationSpeed, 0f, Space.Self);

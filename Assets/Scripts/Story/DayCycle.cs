@@ -26,6 +26,18 @@ public class DayCycle : MonoBehaviour
     [Tooltip("Brightness of the skybox (only for skyboxes with an Exposure, like Skybox/Procedural)")]
     [SerializeField] private AnimationCurve skyExposure;
 
+    [Header("Sea: blends a day material into a night material (same shader)")]
+    [Tooltip("The Mesh Renderers of the sea (both Sea objects)")]
+    [SerializeField] private Renderer[] seaRenderers;
+    [Tooltip("How the sea looks during the day (e.g. a brighter copy of SeaNight)")]
+    [SerializeField] private Material seaDay;
+    [Tooltip("How the sea looks at night (e.g. SeaNight)")]
+    [SerializeField] private Material seaNight;
+    [Tooltip("0 = day material, 1 = night material (empty = default curve)")]
+    [SerializeField] private AnimationCurve seaNightBlend;
+    [Tooltip("Paint the horizon of the sea with the fog color, so sea and sky meet without a line")]
+    [SerializeField] private bool seaHorizonFromFog = true;
+
     private static DayCycle instance;
 
     // Current hour and the hour we're moving to (5..28)
@@ -34,6 +46,7 @@ public class DayCycle : MonoBehaviour
     private float hoursPerSecond;
 
     private Material sky;
+    private Material sea;
 
     // Default colors, set when the component is added (or with Reset in its ⋮ menu).
     // On the curves and gradients: 0 = 5:00 dawn, 0.087 = 7:00, 0.217 = 10:00, 0.478 = 16:00,
@@ -74,6 +87,8 @@ public class DayCycle : MonoBehaviour
                 new Color(0.1f, 0.12f, 0.18f),
                 new Color(0.03f, 0.04f, 0.07f) });
 
+        seaNightBlend = DefaultSeaBlend();
+
         skyExposure = new AnimationCurve(
             new Keyframe(0f, 0.6f), new Keyframe(0.217f, 1.3f), new Keyframe(0.565f, 0.9f), new Keyframe(0.652f, 0.15f), new Keyframe(1f, 0.05f));
     }
@@ -90,6 +105,17 @@ public class DayCycle : MonoBehaviour
         {
             sky = new Material(RenderSettings.skybox);
             RenderSettings.skybox = sky;
+        }
+
+        // The sea gets its own material, blended at runtime: the two materials in the project stay as they are
+        if (seaDay != null && seaNight != null && seaRenderers != null && seaRenderers.Length > 0)
+        {
+            sea = new Material(seaNight);
+            foreach (Renderer seaRenderer in seaRenderers)
+                seaRenderer.sharedMaterial = sea;
+
+            if (seaNightBlend == null || seaNightBlend.length == 0)
+                seaNightBlend = DefaultSeaBlend();
         }
 
         Apply();
@@ -148,6 +174,14 @@ public class DayCycle : MonoBehaviour
 
         if (sky != null && sky.HasProperty("_Exposure"))
             sky.SetFloat("_Exposure", skyExposure.Evaluate(t));
+
+        if (sea != null)
+        {
+            sea.Lerp(seaDay, seaNight, Mathf.Clamp01(seaNightBlend.Evaluate(t)));
+
+            if (seaHorizonFromFog && sea.HasProperty("_HorizonColor"))
+                sea.SetColor("_HorizonColor", RenderSettings.fogColor);
+        }
     }
 
     // Height of the light in the sky, in degrees: the sun until 19:00, then the moon.
@@ -158,6 +192,19 @@ public class DayCycle : MonoBehaviour
             return Mathf.Clamp((h - 6f) * 15f, 2f, 178f);
 
         return 15f + (h - 19f) * 12f;
+    }
+
+    // Day sea until late afternoon, night sea from 20:00; at dawn it's still a bit dark
+    private static AnimationCurve DefaultSeaBlend()
+    {
+        return new AnimationCurve(
+            new Keyframe(0f, 0.6f),      // 5:00
+            new Keyframe(0.087f, 0.15f), // 7:00
+            new Keyframe(0.13f, 0f),     // 8:00
+            new Keyframe(0.522f, 0f),    // 17:00
+            new Keyframe(0.587f, 0.5f),  // 18:30
+            new Keyframe(0.652f, 1f),    // 20:00
+            new Keyframe(1f, 1f));       // 4:00
     }
 
     // Builds a gradient from a list of times (0..1) and colors

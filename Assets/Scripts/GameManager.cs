@@ -25,8 +25,9 @@ public class GameManager : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
-        // A cutscene of a previous game may have left the player locked
+        // A cutscene or the spyglass of a previous game may have left the player locked or zoomed
         FirstPersonController.Locked = false;
+        FirstPersonController.ZoomFactor = 1f;
 
         foreach (Task task in tasks)
             task.OnComplete.AddListener(NextTask);

@@ -24,8 +24,9 @@ public class Crosshair : MonoBehaviour
 
     void Update()
     {
-        // Hidden during pause, cutscenes and pages
-        image.enabled = !PauseMenu.IsPaused && !FirstPersonController.Locked && !LetterPage.IsOpen;
+        // Hidden during pause, cutscenes, pages and while zooming (spyglass)
+        image.enabled = !PauseMenu.IsPaused && !FirstPersonController.Locked && !LetterPage.IsOpen
+                        && FirstPersonController.ZoomFactor >= 1f;
 
         bool canUse = PlayerInteractor.Target != null;
         image.color = canUse ? activeColor : normalColor;

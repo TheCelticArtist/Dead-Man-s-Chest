@@ -5,6 +5,8 @@ using UnityEngine;
 // The captain's lines at the bottom of the screen. Put it on a TextMeshPro text of the game Canvas,
 // together with an AudioSource for the voice clips (Output: the Effects group of the MainMixer).
 // Any script can call Subtitles.Say("line", voiceClip, volume): it returns how many seconds the line lasts.
+// Optional Background: an Image placed BEFORE the text in the Hierarchy (so it's drawn behind it):
+// the script fits it around the words and hides it when there is no line.
 [RequireComponent(typeof(TextMeshProUGUI))]
 [RequireComponent(typeof(AudioSource))]
 public class Subtitles : MonoBehaviour
@@ -13,6 +15,12 @@ public class Subtitles : MonoBehaviour
     [SerializeField] private float minDuration = 2.5f;
     [Tooltip("Extra time for each letter, so long lines stay on screen longer")]
     [SerializeField] private float secondsPerLetter = 0.06f;
+
+    [Header("Background")]
+    [Tooltip("Image behind the line, resized around the words (not a parent of this text!)")]
+    [SerializeField] private RectTransform background;
+    [Tooltip("Space between the words and the edge of the background, in pixels (left/right, top/bottom)")]
+    [SerializeField] private Vector2 padding = new Vector2(28f, 12f);
 
     private static Subtitles instance;
 
@@ -34,6 +42,15 @@ public class Subtitles : MonoBehaviour
         voice = GetComponent<AudioSource>();
         baseVolume = voice.volume;
         text.text = "";
+
+        if (background != null)
+        {
+            // Placed and sized by this script: centered on the words
+            background.anchorMin = new Vector2(0.5f, 0.5f);
+            background.anchorMax = new Vector2(0.5f, 0.5f);
+            background.pivot = new Vector2(0.5f, 0.5f);
+            background.gameObject.SetActive(false);
+        }
     }
 
     // Shows the line (and plays the voice clip, if there is one). Returns its duration in seconds.
@@ -85,6 +102,7 @@ public class Subtitles : MonoBehaviour
         }
 
         text.text = line;
+        FitBackground();
 
         // A new line replaces the old one: restart the timer
         if (hideRoutine != null)
@@ -98,5 +116,26 @@ public class Subtitles : MonoBehaviour
     {
         yield return new WaitForSeconds(seconds);
         text.text = "";
+        FitBackground();
+    }
+
+    // Puts the background around the words (or hides it when there are none)
+    private void FitBackground()
+    {
+        if (background == null)
+            return;
+
+        bool hasWords = text.text != "";
+        background.gameObject.SetActive(hasWords);
+
+        if (!hasWords)
+            return;
+
+        // Builds the text now, so its size is known in this frame
+        text.ForceMeshUpdate();
+        Bounds bounds = text.textBounds;
+
+        background.position = text.rectTransform.TransformPoint(bounds.center);
+        background.sizeDelta = new Vector2(bounds.size.x + padding.x * 2f, bounds.size.y + padding.y * 2f);
     }
 }
