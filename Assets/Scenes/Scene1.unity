@@ -3123,9 +3123,33 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 1716281056}
+        m_TargetAssemblyTypeName: ShipApproach, Assembly-CSharp
+        m_MethodName: Arrive
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   OnComplete:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1716281056}
+        m_TargetAssemblyTypeName: ShipApproach, Assembly-CSharp
+        m_MethodName: Leave
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   soundSource: {fileID: 0}
   steps:
   - type: 0
@@ -3238,14 +3262,6 @@ MonoBehaviour:
     volume: 0
     duration: 1.5
     target: {fileID: 385525305}
-    color: {r: 0, g: 0, b: 0, a: 0}
-    value: 0
-  - type: 10
-    text: 
-    sound: {fileID: 0}
-    volume: 0
-    duration: 1.5
-    target: {fileID: 1716281054}
     color: {r: 0, g: 0, b: 0, a: 0}
     value: 0
 --- !u!1 &222458042
@@ -3760,7 +3776,7 @@ MonoBehaviour:
       m_Calls: []
   targets:
   - {fileID: 23172846}
-  objective: 'Go back to your cabin and press {key} on the diary '
+  objective: I have to write something in my diary...
 --- !u!1 &378125266
 GameObject:
   m_ObjectHideFlags: 0
@@ -4254,6 +4270,10 @@ PrefabInstance:
     - target: {fileID: 3250102189063637213, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 3272335479695099030, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 276
       objectReference: {fileID: 0}
     - target: {fileID: 3513001826553787733, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
       propertyPath: m_IsTrigger
@@ -5028,7 +5048,7 @@ MonoBehaviour:
   recoil: {fileID: 0}
   recoilDistance: 0.4
   shakeOnFire: 0.4
-  impactEffect: {fileID: 0}
+  impactEffect: {fileID: 3412886693815175088, guid: a8000eacce5fdfa4cb8aad18bdc962b8, type: 3}
   impactSound: {fileID: 0}
   impactVolume: 1
   shakeOnImpact: 0.5
@@ -5432,7 +5452,7 @@ MonoBehaviour:
   OnComplete:
     m_PersistentCalls:
       m_Calls: []
-  objective: Go out on deck
+  objective: I should go back on deck.
 --- !u!65 &587394440
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5547,10 +5567,10 @@ MonoBehaviour:
     text: '3rd of July, at sunset
 
 
-      Janet,
+      Dear Janet,
 
-      today I sank a ship. Alone.
-      I loaded and fired the cannon by myself, and I never felt tired.
+      today I sank a ship.
+      Alone. I loaded and fired the cannon by myself, and I never felt tired.
 
       But
       I heard them, my love. Miles away, I heard what they were thinking. One of
@@ -5729,7 +5749,7 @@ MonoBehaviour:
       m_Calls: []
   targets:
   - {fileID: 23172846}
-  objective: 'Go back to your cabin and press {key} on the diary '
+  objective: I have to write something in my diary...
 --- !u!1001 &710084712
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6227,7 +6247,7 @@ MonoBehaviour:
   OnComplete:
     m_PersistentCalls:
       m_Calls: []
-  objective: Go out on deck
+  objective: "I need some air\u2026 I'll go out on deck."
 --- !u!65 &820770298
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6645,7 +6665,7 @@ MonoBehaviour:
   targets:
   - {fileID: 392338990}
   - {fileID: 1507341975}
-  objective: 'Secure the sails: press {key} on the ropes ({count} left) '
+  objective: The sails! I have to take care of them.
 --- !u!1 &1016402321 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6758190187187372021, guid: 144e7eb3991a6364a953a39e5f988ad4, type: 3}
@@ -7041,7 +7061,7 @@ MonoBehaviour:
       m_Calls: []
   targets:
   - {fileID: 305487977}
-  objective: 'Steer away from the rock: press {key} on the helm '
+  objective: The helm! I have to steer away from that rock!
 --- !u!1 &1033211110
 GameObject:
   m_ObjectHideFlags: 0
@@ -7637,6 +7657,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 454135367}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1186582264
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1186582265}
+  m_Layer: 0
+  m_Name: EnemyLeave
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1186582265
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1186582264}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.010429815, y: 0.11523683, z: -0.0012106987, w: 0.99328256}
+  m_LocalPosition: {x: 390.4, y: -8.8, z: 369.6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2028866751}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1213092605
 GameObject:
@@ -9079,7 +9130,7 @@ MonoBehaviour:
       m_Calls: []
   targets:
   - {fileID: 2143956350}
-  objective: 'Fire the cannon: press {key} on the cannon '
+  objective: I have to fire the cannon!
 --- !u!1 &1488389237
 GameObject:
   m_ObjectHideFlags: 0
@@ -10296,7 +10347,7 @@ MonoBehaviour:
   targets:
   - {fileID: 1096161056}
   - {fileID: 943580058}
-  objective: 'Eat and drink: press {key} on the food and on the wine ({count} left)'
+  objective: "I need to eat something\u2026 and drink."
 --- !u!1 &1713525925
 GameObject:
   m_ObjectHideFlags: 0
@@ -10434,6 +10485,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShipApproach
   startPoint: {fileID: 529960871}
   duration: 20
+  arriveTime: 3
+  leavePoint: {fileID: 1186582265}
+  leaveDuration: 20
   roll: 2
   pitch: 1
   heave: 0.3
@@ -10498,7 +10552,7 @@ MonoBehaviour:
       m_Calls: []
   targets:
   - {fileID: 23172846}
-  objective: 'Go back to your cabin and press {key} on the diary '
+  objective: I have to write something in my diary...
 --- !u!1 &1770555424
 GameObject:
   m_ObjectHideFlags: 0
@@ -11059,7 +11113,7 @@ MonoBehaviour:
   recoil: {fileID: 2143956351}
   recoilDistance: 0.4
   shakeOnFire: 0.3
-  impactEffect: {fileID: 0}
+  impactEffect: {fileID: 3412886693815175088, guid: a8000eacce5fdfa4cb8aad18bdc962b8, type: 3}
   impactSound: {fileID: 0}
   impactVolume: 1
   shakeOnImpact: 0.5
@@ -11529,6 +11583,7 @@ Transform:
   - {fileID: 1508164674}
   - {fileID: 773056553}
   - {fileID: 529960871}
+  - {fileID: 1186582265}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2039926677
@@ -11628,7 +11683,7 @@ MonoBehaviour:
   targets:
   - {fileID: 1283344877}
   - {fileID: 250391803}
-  objective: 'Eat and drink: press {key} on the food and on the wine ({count} left)'
+  objective: "I need to eat something\u2026 and drink."
 --- !u!1 &2053903316
 GameObject:
   m_ObjectHideFlags: 0
