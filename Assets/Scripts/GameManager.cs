@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 // Starts the tasks one after another, in the order of the list, and saves after each one.
-// When the last task is complete, it loads the End Scene.
+// When the last task is complete, it shows the end credits (if set) and then loads the End Scene.
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private Task[] tasks;
@@ -12,6 +12,9 @@ public class GameManager : MonoBehaviour
 
     [Tooltip("Scene loaded when the last task is complete")]
     [SerializeField] private string endScene = "MainMenu";
+
+    [Tooltip("End credits shown after the last task, before the End Scene (empty = load the End Scene at once)")]
+    [SerializeField] private EndCredits endCredits;
 
     [Tooltip("Only for tests in the Editor: start from this task (0 = first). -1 = use the save")]
     [SerializeField] private int testStartTask = -1;
@@ -65,6 +68,14 @@ public class GameManager : MonoBehaviour
     }
 
     private void EndGame()
+    {
+        if (endCredits != null)
+            endCredits.Play(LoadEndScene);
+        else
+            LoadEndScene();
+    }
+
+    private void LoadEndScene()
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
