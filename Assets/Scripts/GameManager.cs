@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -20,8 +21,45 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int testStartTask = -1;
 
     private int taskIndex;
+    private int startIndex;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private static GameManager instance;
+
+    // True if the game started from a task that comes after this one (e.g. a save loaded later in the day).
+    // Objects use it in their Start to show what that task already changed (e.g. the sails are closed).
+    public static bool StartedAfter(Task task)
+    {
+        if (instance == null || task == null)
+            return false;
+
+        int index = Array.IndexOf(instance.tasks, task);
+        return index >= 0 && instance.startIndex > index;
+    }
+
+    // The task we start from is decided in Awake, so every other script knows it in its Start
+    void Awake()
+    {
+        instance = this;
+
+        // Start from the task saved in the slot (0 for a new game). A finished game starts again.
+        taskIndex = SaveSystem.TaskToLoad;
+
+        // Test field: works only inside the Unity Editor, never in the built game
+        if (Application.isEditor && testStartTask >= 0)
+            taskIndex = testStartTask;
+
+        if (taskIndex >= tasks.Length)
+            taskIndex = 0;
+
+        startIndex = taskIndex;
+    }
+
+    void OnDestroy()
+    {
+        if (instance == this)
+            instance = null;
+    }
+
     void Start()
     {
         // Hide the mouse cursor and lock it in the center of the screen
@@ -34,16 +72,6 @@ public class GameManager : MonoBehaviour
 
         foreach (Task task in tasks)
             task.OnComplete.AddListener(NextTask);
-
-        // Start from the task saved in the slot (0 for a new game). A finished game starts again.
-        taskIndex = SaveSystem.TaskToLoad;
-
-        // Test field: works only inside the Unity Editor, never in the built game
-        if (Application.isEditor && testStartTask >= 0)
-            taskIndex = testStartTask;
-
-        if (taskIndex >= tasks.Length)
-            taskIndex = 0;
 
         SaveSystem.Save(taskIndex, tasks.Length);
 

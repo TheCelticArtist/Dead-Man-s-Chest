@@ -3923,7 +3923,7 @@ GameObject:
   m_Component:
   - component: {fileID: 355332992}
   m_Layer: 0
-  m_Name: CANDLOZZE
+  m_Name: CANDLES
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4119,38 +4119,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 144e7eb3991a6364a953a39e5f988ad4, type: 3}
   m_PrefabInstance: {fileID: 500040102}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &392338990
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 392338988}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 54dfc0cb89a9aae498b4f87ed08249c4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TaskTarget
-  line: 
-  voice: {fileID: 8300000, guid: 5b3068274d66453459902653688d0a41, type: 3}
-  sound: {fileID: 8300000, guid: 5b3068274d66453459902653688d0a41, type: 3}
-  soundSource: {fileID: 1506257243}
-  hideWhenUsed: 0
-  OnUsed:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1326717949}
-        m_TargetAssemblyTypeName: SailUnfurl, Assembly-CSharp
-        m_MethodName: Open
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!4 &392764237 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7364712988000575798, guid: 5dd65c3b34cf01747904b185cc44df97, type: 3}
@@ -5043,6 +5011,8 @@ PrefabInstance:
     - {fileID: 1289933963579111893, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
     - {fileID: 5853806379543072200, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
     - {fileID: 1749559251369903842, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+    - {fileID: 6409799677722239031, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
+    - {fileID: 5574391285391046491, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1754864541586152805, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
       insertIndex: -1
@@ -5574,17 +5544,50 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -2466088825444083430, guid: 144e7eb3991a6364a953a39e5f988ad4, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 144e7eb3991a6364a953a39e5f988ad4, type: 3}
       propertyPath: m_Name
       value: Sail1_close
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 144e7eb3991a6364a953a39e5f988ad4, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1449658048385120303, guid: 144e7eb3991a6364a953a39e5f988ad4, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2693987686022467973, guid: 144e7eb3991a6364a953a39e5f988ad4, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4465501551575217346, guid: 144e7eb3991a6364a953a39e5f988ad4, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5519909476523742144, guid: 144e7eb3991a6364a953a39e5f988ad4, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6758190187187372021, guid: 144e7eb3991a6364a953a39e5f988ad4, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6975184971805937175, guid: 144e7eb3991a6364a953a39e5f988ad4, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7993119956542280209, guid: 144e7eb3991a6364a953a39e5f988ad4, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 144e7eb3991a6364a953a39e5f988ad4, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 392338990}
     - targetCorrespondingSourceObject: {fileID: 2693987686022467973, guid: 144e7eb3991a6364a953a39e5f988ad4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1409183967}
@@ -7340,8 +7343,8 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   targets:
-  - {fileID: 392338990}
-  - {fileID: 1507341975}
+  - {fileID: 1326717950}
+  - {fileID: 1374513103}
   objective: The sails! I have to take care of them.
 --- !u!1 &991987591
 GameObject:
@@ -8736,7 +8739,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 55
+    m_Bits: 183
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -9108,6 +9111,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1326717948}
   - component: {fileID: 1326717949}
+  - component: {fileID: 1326717950}
   m_Layer: 0
   m_Name: Sail1
   m_TagString: Untagged
@@ -9148,8 +9152,43 @@ MonoBehaviour:
   closedSail: {fileID: 392338988}
   openSail: {fileID: 919132149222928637}
   cloth: {fileID: 2132970978}
+  startOpen: 1
+  closedBy: {fileID: 981430462}
   duration: 1.2
+  closedLength: 0.3
   snap: 1
+--- !u!114 &1326717950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1326717947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54dfc0cb89a9aae498b4f87ed08249c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TaskTarget
+  line: 
+  voice: {fileID: 0}
+  sound: {fileID: 8300000, guid: 5b3068274d66453459902653688d0a41, type: 3}
+  soundSource: {fileID: 1506257243}
+  hideWhenUsed: 0
+  OnUsed:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1326717949}
+        m_TargetAssemblyTypeName: SailUnfurl, Assembly-CSharp
+        m_MethodName: Close
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!4 &1330948299 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1754864541586152805, guid: 8bbdfeea91536ac4d85a1f9254ba9b59, type: 3}
@@ -9511,6 +9550,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1374513101}
   - component: {fileID: 1374513102}
+  - component: {fileID: 1374513103}
   m_Layer: 0
   m_Name: Sail2
   m_TagString: Untagged
@@ -9551,8 +9591,43 @@ MonoBehaviour:
   closedSail: {fileID: 1507341970}
   openSail: {fileID: 919132149220019821}
   cloth: {fileID: 209637609}
+  startOpen: 1
+  closedBy: {fileID: 981430462}
   duration: 1.2
+  closedLength: 0.3
   snap: 1
+--- !u!114 &1374513103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1374513100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54dfc0cb89a9aae498b4f87ed08249c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TaskTarget
+  line: 
+  voice: {fileID: 0}
+  sound: {fileID: 8300000, guid: 5b3068274d66453459902653688d0a41, type: 3}
+  soundSource: {fileID: 1506257243}
+  hideWhenUsed: 0
+  OnUsed:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1374513102}
+        m_TargetAssemblyTypeName: SailUnfurl, Assembly-CSharp
+        m_MethodName: Close
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1394588944
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10869,17 +10944,42 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7827970137489030298, guid: 6724cf441452824458ea8771ee9e52f9, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6641100415918983605, guid: 6724cf441452824458ea8771ee9e52f9, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -3638438273795307265, guid: 6724cf441452824458ea8771ee9e52f9, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 6724cf441452824458ea8771ee9e52f9, type: 3}
       propertyPath: m_Name
       value: Sail2_close
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6724cf441452824458ea8771ee9e52f9, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1175331972436580548, guid: 6724cf441452824458ea8771ee9e52f9, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2893674991411843273, guid: 6724cf441452824458ea8771ee9e52f9, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8575142331276509667, guid: 6724cf441452824458ea8771ee9e52f9, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6724cf441452824458ea8771ee9e52f9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1507341975}
     - targetCorrespondingSourceObject: {fileID: 2893674991411843273, guid: 6724cf441452824458ea8771ee9e52f9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1507341974}
@@ -11027,38 +11127,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1897492160178824843, guid: 6724cf441452824458ea8771ee9e52f9, type: 3}
---- !u!114 &1507341975
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1507341970}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 54dfc0cb89a9aae498b4f87ed08249c4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TaskTarget
-  line: 
-  voice: {fileID: 8300000, guid: 5b3068274d66453459902653688d0a41, type: 3}
-  sound: {fileID: 8300000, guid: 5b3068274d66453459902653688d0a41, type: 3}
-  soundSource: {fileID: 1506257243}
-  hideWhenUsed: 0
-  OnUsed:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1374513102}
-        m_TargetAssemblyTypeName: SailUnfurl, Assembly-CSharp
-        m_MethodName: Open
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!1 &1508164673
 GameObject:
   m_ObjectHideFlags: 0
@@ -13776,6 +13844,7 @@ GameObject:
   - component: {fileID: 4467243575112804999}
   - component: {fileID: 2301876584447526890}
   - component: {fileID: 5805670390750913420}
+  - component: {fileID: 5805670390750913421}
   m_Layer: 0
   m_Name: Nave_albero1
   m_TagString: Untagged
@@ -14143,7 +14212,8 @@ GameObject:
   - component: {fileID: 1034064927333650738}
   - component: {fileID: 8199795845087314289}
   - component: {fileID: 5839038457592255605}
-  m_Layer: 0
+  - component: {fileID: 8199795845087314290}
+  m_Layer: 7
   m_Name: Sail2_sail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14318,7 +14388,8 @@ GameObject:
   - component: {fileID: 1932394864594249937}
   - component: {fileID: 4434761383433003521}
   - component: {fileID: 4683294011539744910}
-  m_Layer: 0
+  - component: {fileID: 4683294011539744911}
+  m_Layer: 7
   m_Name: Sail1_sail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14434,6 +14505,7 @@ GameObject:
   - component: {fileID: 6567873940546239493}
   - component: {fileID: 2917385144840052146}
   - component: {fileID: 2737248240237093284}
+  - component: {fileID: 6567873940546239494}
   m_Layer: 0
   m_Name: Nave_albero1.002
   m_TagString: Untagged
@@ -14649,6 +14721,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &4683294011539744911
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3117211198566845560}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4734041379032741948, guid: 3dcb14879178ca941915c33f5880c571, type: 3}
 --- !u!23 &5339926421651417489
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -14852,6 +14946,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &5805670390750913421
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 333023826104396583}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -7888028318913044374, guid: 3dcb14879178ca941915c33f5880c571, type: 3}
 --- !u!23 &5839038457592255605
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -14930,13 +15046,36 @@ GameObject:
   - component: {fileID: 5452638890509783688}
   - component: {fileID: 3766778365254964738}
   - component: {fileID: 4432328660990886568}
-  m_Layer: 0
+  - component: {fileID: 6507703603586424491}
+  m_Layer: 7
   m_Name: Sail1_rope1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!64 &6507703603586424491
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6507703603586424490}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3943463802297616036, guid: 3dcb14879178ca941915c33f5880c571, type: 3}
 --- !u!4 &6567873940546239493
 Transform:
   m_ObjectHideFlags: 0
@@ -14952,6 +15091,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 543450653676459223}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!64 &6567873940546239494
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4419769978733340829}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -8183655996095541854, guid: 8d2b0adb465a48045a36c87f87512fc9, type: 3}
 --- !u!23 &6909952110831299566
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -15012,7 +15173,8 @@ GameObject:
   - component: {fileID: 9207131368459950161}
   - component: {fileID: 9028546870342877698}
   - component: {fileID: 4016375529304404855}
-  m_Layer: 0
+  - component: {fileID: 9207131368459950162}
+  m_Layer: 7
   m_Name: Sail1_rope2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15030,7 +15192,8 @@ GameObject:
   - component: {fileID: 3979918853247351523}
   - component: {fileID: 4556635097575969243}
   - component: {fileID: 8047003280650715509}
-  m_Layer: 0
+  - component: {fileID: 8047003280650715510}
+  m_Layer: 7
   m_Name: Sail2_rope1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15104,6 +15267,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &8047003280650715510
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7862527469162645853}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2719755332823841914, guid: 8d2b0adb465a48045a36c87f87512fc9, type: 3}
 --- !u!1 &8145643603097598807
 GameObject:
   m_ObjectHideFlags: 0
@@ -15144,6 +15329,28 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1222288079991983425}
+  m_Mesh: {fileID: 5170312822823943923, guid: 8d2b0adb465a48045a36c87f87512fc9, type: 3}
+--- !u!64 &8199795845087314290
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1222288079991983425}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
   m_Mesh: {fileID: 5170312822823943923, guid: 8d2b0adb465a48045a36c87f87512fc9, type: 3}
 --- !u!23 &8266713027821777431
 MeshRenderer:
@@ -15364,6 +15571,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 543450653496879687}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!64 &9207131368459950162
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7354863875608320373}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -1985787851595000084, guid: 3dcb14879178ca941915c33f5880c571, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
