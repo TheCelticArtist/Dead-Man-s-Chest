@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
+using UnityEngine.Serialization;
 
 // "Find land" task: the player picks up the spyglass, looks through it (interact key)
 // and must keep the land in the middle of the view for a moment. Then the task is complete.
@@ -24,7 +25,17 @@ public class SpyglassTask : Task
     [SerializeField, Range(0.1f, 1f)] private float zoom = 0.35f;
     [Tooltip("Fog multiplier while looking: less fog, so the land can be spotted (1 = no change)")]
     [SerializeField, Range(0f, 1f)] private float fogWhileLooking = 0.5f;
-    [SerializeField] private AudioSource raiseSound;
+
+    [Header("Sounds")]
+    [Tooltip("AudioSource that plays the spyglass sounds (e.g. Character/SFX)")]
+    [FormerlySerializedAs("raiseSound")]
+    [SerializeField] private AudioSource soundSource;
+    [Tooltip("When the player picks it up (empty = no sound)")]
+    [SerializeField] private AudioClip pickUpClip;
+    [Tooltip("When it's raised to the eye (empty = the clip of the AudioSource)")]
+    [SerializeField] private AudioClip raiseClip;
+    [Tooltip("When it's lowered (empty = no sound)")]
+    [SerializeField] private AudioClip lowerClip;
 
     [Header("Land")]
     [Tooltip("The land to find (e.g. the Terrain): the middle of its model counts, not its pivot. Empty = the task ends after looking for a few seconds")]
@@ -105,6 +116,7 @@ public class SpyglassTask : Task
 
         t.localRotation = Quaternion.identity;
 
+        PlaySound(pickUpClip);
         Objective.Show(lookMessage);
     }
 
@@ -167,8 +179,10 @@ public class SpyglassTask : Task
         if (lensVolume != null)
             lensVolume.weight = look ? 1f : 0f;
 
-        if (raiseSound != null)
-            raiseSound.Play();
+        if (look)
+            PlaySound(raiseClip != null ? raiseClip : (soundSource != null ? soundSource.clip : null));
+        else
+            PlaySound(lowerClip);
 
         FirstPersonController.ZoomFactor = look ? zoom : 1f;
 
@@ -204,6 +218,12 @@ public class SpyglassTask : Task
         // Leaving the scene while looking: no zoom left behind
         if (isLooking)
             FirstPersonController.ZoomFactor = 1f;
+    }
+
+    private void PlaySound(AudioClip clip)
+    {
+        if (soundSource != null && clip != null)
+            soundSource.PlayOneShot(clip);
     }
 
     // The middle of the land's model (a Terrain's pivot is a corner, not its middle)

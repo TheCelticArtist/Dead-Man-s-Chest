@@ -20,10 +20,14 @@ public class CannonShot : MonoBehaviour
     [SerializeField] private float arcHeight = 6f;
 
     [Header("Fire")]
-    [Tooltip("AudioSource with the shot sound (e.g. Cannon Shoot.mp3)")]
+    [Tooltip("AudioSource that plays the shots (Output: Effects; for a far cannon, Spatial Blend 1)")]
     [SerializeField] private AudioSource fireSound;
-    [Tooltip("Shown for an instant when firing (e.g. an orange Point Light)")]
+    [Tooltip("Shot sounds: one at random at each shot. Empty = the clip of the AudioSource")]
+    [SerializeField] private AudioClip[] fireClips;
+    [Tooltip("Turned on for an instant when firing (e.g. an orange Point Light with a bright flash sprite inside)")]
     [SerializeField] private GameObject muzzleFlash;
+    [Tooltip("Seconds the flash stays on")]
+    [SerializeField] private float flashTime = 0.12f;
     [Tooltip("Optional smoke")]
     [SerializeField] private ParticleSystem smoke;
     [Tooltip("The part of the cannon that kicks back (e.g. its Mesh)")]
@@ -35,7 +39,8 @@ public class CannonShot : MonoBehaviour
     [Header("Impact")]
     [Tooltip("Prefab created where the ball lands (e.g. a splash or an explosion)")]
     [SerializeField] private GameObject impactEffect;
-    [SerializeField] private AudioClip impactSound;
+    [Tooltip("Impact sounds: one at random where each ball lands (empty = no sound)")]
+    [SerializeField] private AudioClip[] impactClips;
     [SerializeField, Range(0f, 1f)] private float impactVolume = 1f;
     [Tooltip("Seconds the player's view shakes when the ball lands (for shots hitting our ship)")]
     [SerializeField] private float shakeOnImpact = 0f;
@@ -48,6 +53,17 @@ public class CannonShot : MonoBehaviour
     {
         if (recoil != null)
             recoilHome = recoil.localPosition;
+    }
+
+    // Flash and smoke wait for the shot, even if in the Inspector they were left on
+    // (or with Play On Awake / Looping on)
+    void Start()
+    {
+        if (muzzleFlash != null)
+            muzzleFlash.SetActive(false);
+
+        if (smoke != null)
+            smoke.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
     }
 
     void OnDisable()
@@ -68,11 +84,23 @@ public class CannonShot : MonoBehaviour
 
     public void Fire()
     {
+        // PlayOneShot: a new shot doesn't cut the sound of the one before
         if (fireSound != null)
-            fireSound.Play();
+        {
+            AudioClip clip = RandomClip(fireClips);
+            if (clip == null)
+                clip = fireSound.clip;
+
+            if (clip != null)
+                fireSound.PlayOneShot(clip);
+        }
 
         if (smoke != null)
-            smoke.Play();
+        {
+            // From the beginning, also if the last puff is still in the air
+            smoke.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            smoke.Play(true);
+        }
 
         if (muzzleFlash != null)
             StartCoroutine(Flash());
@@ -90,7 +118,7 @@ public class CannonShot : MonoBehaviour
     private IEnumerator Flash()
     {
         muzzleFlash.SetActive(true);
-        yield return new WaitForSeconds(0.08f);
+        yield return new WaitForSeconds(flashTime);
         muzzleFlash.SetActive(false);
     }
 
@@ -150,11 +178,21 @@ public class CannonShot : MonoBehaviour
         if (impactEffect != null)
             Destroy(Instantiate(impactEffect, landing, Quaternion.identity), 5f);
 
-        if (impactSound != null)
-            PlayAt(impactSound, landing);
+        AudioClip impactClip = RandomClip(impactClips);
+        if (impactClip != null)
+            PlayAt(impactClip, landing);
 
         if (shakeOnImpact > 0f)
             ShipMotion.ShakeView(shakeOnImpact);
+    }
+
+    // One clip at random from a list (null if the list is empty)
+    private static AudioClip RandomClip(AudioClip[] clips)
+    {
+        if (clips == null || clips.Length == 0)
+            return null;
+
+        return clips[Random.Range(0, clips.Length)];
     }
 
     // Plays a sound at a point of the world, through the same mixer group as the shot

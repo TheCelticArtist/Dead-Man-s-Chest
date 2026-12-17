@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 // The broom. If the player interacts with it while the SweepTask is active,
 // it attaches to the hold point in front of the camera. Swing() plays a sweep stroke.
@@ -15,7 +16,15 @@ public class Broom : MonoBehaviour, Interactable
     [SerializeField] private float swingAngle = 30f;
     [SerializeField] private float swingDuration = 0.4f;
     [SerializeField] private Vector3 swingAxis = Vector3.forward;
-    [SerializeField] private AudioSource sweepSound;
+
+    [Header("Sounds")]
+    [Tooltip("AudioSource that plays the broom sounds (e.g. Character/SFX)")]
+    [FormerlySerializedAs("sweepSound")]
+    [SerializeField] private AudioSource soundSource;
+    [Tooltip("When the player picks it up (empty = no sound)")]
+    [SerializeField] private AudioClip pickUpClip;
+    [Tooltip("Sweep sounds: one at random at each stroke. Empty = the clip of the AudioSource")]
+    [SerializeField] private AudioClip[] sweepClips;
 
     private bool isHeld;
     private bool isSwinging;
@@ -41,6 +50,7 @@ public class Broom : MonoBehaviour, Interactable
         transform.localPosition = Vector3.zero;
         transform.localRotation = Quaternion.identity;
 
+        PlaySound(pickUpClip);
         task.BroomTaken();
     }
 
@@ -50,11 +60,23 @@ public class Broom : MonoBehaviour, Interactable
         if (isSwinging)
             return false;
 
-        if (sweepSound != null)
-            sweepSound.Play();
+        // One sweep sound at random (or the AudioSource's own clip)
+        AudioClip clip = null;
+        if (sweepClips != null && sweepClips.Length > 0)
+            clip = sweepClips[Random.Range(0, sweepClips.Length)];
+        else if (soundSource != null)
+            clip = soundSource.clip;
+
+        PlaySound(clip);
 
         StartCoroutine(SwingRoutine());
         return true;
+    }
+
+    private void PlaySound(AudioClip clip)
+    {
+        if (soundSource != null && clip != null)
+            soundSource.PlayOneShot(clip);
     }
 
     private IEnumerator SwingRoutine()
