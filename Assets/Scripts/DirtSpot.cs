@@ -4,7 +4,7 @@ using UnityEngine;
 // Look at it with the broom in hand and press interact: it shrinks at each stroke,
 // then disappears. Its Box Collider keeps the starting size in the world,
 // so the last, smallest stroke is as easy to hit as the first one.
-public class DirtSpot : MonoBehaviour, Interactable
+public class DirtSpot : MonoBehaviour, Interactable, TaskRelevant
 {
     [SerializeField] private int sweepsNeeded = 3;
 
@@ -15,6 +15,9 @@ public class DirtSpot : MonoBehaviour, Interactable
     private BoxCollider box;
     private Vector3 startBoxSize;
     private Vector3 startBoxCenter;
+
+    // Needed while its sweep task is running
+    public bool IsNeededNow => task != null && task.IsActive;
 
     void Awake()
     {

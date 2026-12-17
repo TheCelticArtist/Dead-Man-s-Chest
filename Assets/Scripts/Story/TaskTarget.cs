@@ -4,7 +4,7 @@ using UnityEngine.Events;
 // An object used by an InteractTask (food, wine, diary, cannon, rope...). It needs a Collider.
 // It reacts only while its task is running, and only once per task.
 // The same object can be used again by a later task (e.g. the diary).
-public class TaskTarget : MonoBehaviour, Interactable
+public class TaskTarget : MonoBehaviour, Interactable, TaskRelevant
 {
     [Tooltip("Line the captain says when he uses it")]
     [TextArea] [SerializeField] private string line;
@@ -24,6 +24,9 @@ public class TaskTarget : MonoBehaviour, Interactable
     // The task that is waiting for this object (null = nothing happens)
     private InteractTask task;
 
+    // Needed while a task is waiting for it
+    public bool IsNeededNow => task != null;
+
     // Called by the InteractTask when it starts
     public void Activate(InteractTask owner)
     {
@@ -41,7 +44,7 @@ public class TaskTarget : MonoBehaviour, Interactable
 
         Subtitles.Say(line, voice);
 
-        if (sound != null)
+        if (sound != null && soundSource != null)
             soundSource.PlayOneShot(sound);
 
         OnUsed.Invoke();

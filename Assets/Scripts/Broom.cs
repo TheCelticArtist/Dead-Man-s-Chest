@@ -4,7 +4,7 @@ using UnityEngine.Serialization;
 
 // The broom. If the player interacts with it while the SweepTask is active,
 // it attaches to the hold point in front of the camera. Swing() plays a sweep stroke.
-public class Broom : MonoBehaviour, Interactable
+public class Broom : MonoBehaviour, Interactable, TaskRelevant
 {
     [SerializeField] private SweepTask task;
     [SerializeField] private Transform holdPoint;
@@ -28,6 +28,9 @@ public class Broom : MonoBehaviour, Interactable
 
     private bool isHeld;
     private bool isSwinging;
+
+    // Needed only while the sweep task is running and the broom is still to be picked up
+    public bool IsNeededNow => !isHeld && task != null && task.IsActive;
 
     public void interact()
     {
