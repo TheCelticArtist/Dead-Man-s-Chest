@@ -26,7 +26,7 @@ MonoBehaviour:
   colorLevels: 30.8
   dithering: 1
   vertexJitter: 1
-  affineTextures: 1
+  affineTextures: 0.03
   scanlines: 0.154
   noise: 0.08
   colorBleed: 0.15

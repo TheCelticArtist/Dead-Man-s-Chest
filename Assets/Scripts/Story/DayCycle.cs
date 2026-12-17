@@ -37,6 +37,19 @@ public class DayCycle : MonoBehaviour
     [SerializeField] private AnimationCurve seaNightBlend;
     [Tooltip("Paint the horizon of the sea with the fog color, so sea and sky meet without a line")]
     [SerializeField] private bool seaHorizonFromFog = true;
+    [Tooltip("Size, tiling, speed and direction of waves and foam are never blended: the shader multiplies them by the time, " +
+             "so changing them makes the sea race for a few seconds. On: they come from the day material. Off: from the night material")]
+    [SerializeField] private bool seaPatternFromDay = true;
+    [Tooltip("The properties of the sea shader that are not blended (see above)")]
+    [SerializeField] private string[] seaPatternProperties =
+    {
+        "_WaveLength", "_WaveTileSize", "_WaveSpeed", "_WaveDirections", "_WaveRiverLength", "_WaveRiverWidth",
+        "_NormalScale", "_NormalSpeed",
+        "_SurfaceFoamTiling", "_SurfaceFoamSpeed", "_SurfaceFoamDirection", "_FoamUVsOffset",
+        "_IntersectionFoamTiling", "_IntersectionFoamSpeed", "_IntersectionFoamDirection",
+        "_RefractionScale", "_RefractionSpeed", "_GradientRefractionScale",
+        "_CaveScale", "_CaveOffset"
+    };
 
     private static DayCycle instance;
 
@@ -178,9 +191,28 @@ public class DayCycle : MonoBehaviour
         if (sea != null)
         {
             sea.Lerp(seaDay, seaNight, Mathf.Clamp01(seaNightBlend.Evaluate(t)));
+            KeepSeaPattern();
 
             if (seaHorizonFromFog && sea.HasProperty("_HorizonColor"))
                 sea.SetColor("_HorizonColor", RenderSettings.fogColor);
+        }
+    }
+
+    // Puts back the wave and foam pattern after the blend: colors and brightness change with the hour,
+    // the movement of the sea never does
+    private void KeepSeaPattern()
+    {
+        Material source = seaPatternFromDay ? seaDay : seaNight;
+
+        foreach (string property in seaPatternProperties)
+        {
+            if (string.IsNullOrEmpty(property) || !source.HasProperty(property))
+                continue;
+
+            if (source.HasFloat(property))
+                sea.SetFloat(property, source.GetFloat(property));
+            else if (source.HasVector(property))
+                sea.SetVector(property, source.GetVector(property));
         }
     }
 
