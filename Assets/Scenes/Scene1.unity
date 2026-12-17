@@ -7131,8 +7131,8 @@ MonoBehaviour:
     key3: {r: 1, g: 0.9, b: 0.75, a: 0}
     key4: {r: 1, g: 0.55, b: 0.3, a: 0}
     key5: {r: 0.8, g: 0.25, b: 0.2, a: 0}
-    key6: {r: 0.55, g: 0.65, b: 0.95, a: 0}
-    key7: {r: 0.45, g: 0.5, b: 0.8, a: 0}
+    key6: {r: 0.54901963, g: 0.9490196, b: 0.5794071, a: 0}
+    key7: {r: 0, g: 0.6981132, b: 0.004319117, a: 0}
     ctime0: 0
     ctime1: 5702
     ctime2: 14221
@@ -7150,7 +7150,7 @@ MonoBehaviour:
     atime6: 0
     atime7: 0
     m_Mode: 0
-    m_ColorSpace: -1
+    m_ColorSpace: 0
     m_NumColorKeys: 8
     m_NumAlphaKeys: 2
   lightIntensity:
@@ -7991,7 +7991,7 @@ MonoBehaviour:
   player: {fileID: 764291906}
   endScene: MainMenu
   endCredits: {fileID: 1721407275}
-  testStartTask: 0
+  testStartTask: 12
 --- !u!4 &1076239976
 Transform:
   m_ObjectHideFlags: 0
