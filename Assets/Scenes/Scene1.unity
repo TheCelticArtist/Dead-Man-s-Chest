@@ -7991,7 +7991,7 @@ MonoBehaviour:
   player: {fileID: 764291906}
   endScene: MainMenu
   endCredits: {fileID: 1721407275}
-  testStartTask: 20
+  testStartTask: 0
 --- !u!4 &1076239976
 Transform:
   m_ObjectHideFlags: 0
